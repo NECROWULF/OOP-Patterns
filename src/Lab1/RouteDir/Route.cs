@@ -13,7 +13,7 @@ public class Route
     public Route(IEnumerable<IRoutePart> routeParts, Speed maxSpeed)
     {
         MaxSpeed = maxSpeed;
-        this._routeParts = routeParts.ToList();
+        _routeParts = routeParts.ToList();
     }
 
     public RouteResult Resolve(Train train)
