@@ -12,7 +12,7 @@ public class Test
     public static void Scenario1()
     {
         // Console.WriteLine("Scenario 1");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100), new Force(10)),
@@ -28,7 +28,7 @@ public class Test
     public static void Scenario2()
     {
         // Console.WriteLine("Scenario 2");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100), new Force(10)),
@@ -44,7 +44,7 @@ public class Test
     public static void Scenario3()
     {
         // Console.WriteLine("Scenario 3");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100), new Force(10)),
@@ -62,7 +62,7 @@ public class Test
     public static void Scenario4()
     {
         // Console.WriteLine("Scenario 4");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100), new Force(10)),
@@ -79,7 +79,7 @@ public class Test
     public static void Scenario5()
     {
         // Console.WriteLine("Scenario 5");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100), new Force(10)),
@@ -97,7 +97,7 @@ public class Test
     public static void Scenario6()
     {
         // Console.WriteLine("Scenario 6");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100), new Force(100)),
@@ -119,7 +119,7 @@ public class Test
     public static void Scenario7()
     {
         // Console.WriteLine("Scenario 7");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new Way(new Distance(100)),
@@ -134,7 +134,7 @@ public class Test
     public static void Scenario8()
     {
         // Console.WriteLine("Scenario 8");
-        var route = new RouteDir.Route(
+        var route = new Route(
             new List<IRoutePart>
             {
                 new ForceWay(new Distance(100),  new Force(10)),
