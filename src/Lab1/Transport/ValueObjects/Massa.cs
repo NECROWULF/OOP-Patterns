@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.Transport.ValueObjects;
 
-public class Massa
+public record Massa
 {
     public Massa(decimal value)
     {
@@ -12,5 +12,5 @@ public class Massa
         Value = value;
     }
 
-    public decimal Value { get; set; }
+    public decimal Value { get; init; }
 }

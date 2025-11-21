@@ -1,11 +1,14 @@
+using Itmo.ObjectOrientedProgramming.Lab1.RouteDir.ValueObjects;
+
 namespace Itmo.ObjectOrientedProgramming.Lab1.Transport.ValueObjects;
 
-public class Speed
+public record Speed(decimal Value)
 {
-    public Speed(decimal value)
+    public static Speed operator +(Speed speed1, Speed speed2)
     {
-        Value = value;
+        return new Speed(speed1.Value + speed2.Value);
     }
 
-    public decimal Value { get; set; }
+    public Speed(Speed prevSpeed, Acceleration acceleration, Time time) : this(
+        prevSpeed.Value + (acceleration.Value * (decimal)time.TimeSpan.TotalSeconds)) { }
 }

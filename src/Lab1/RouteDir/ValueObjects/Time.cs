@@ -1,11 +1,21 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteDir.ValueObjects;
 
-public class Time
+public record Time
 {
-    public Time(decimal value)
+    public TimeSpan TimeSpan { get; init; }
+
+    public Time(TimeSpan timespan)
     {
-        Value = value;
+        if (timespan < TimeSpan.Zero)
+        {
+            throw new ArgumentException("Time must be greater than or equal to TimeSpan.Zero");
+        }
+
+        TimeSpan = timespan;
     }
 
-    public decimal Value { get; set; }
+    public Time(Time prevTime, Time delta)
+    {
+        TimeSpan = prevTime.TimeSpan + delta.TimeSpan;
+    }
 }

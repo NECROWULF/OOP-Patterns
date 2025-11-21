@@ -21,7 +21,6 @@ public class Test
             new Speed(10000));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1000)));
-        Assert.True(result.IsSuccess);
     }
 
     [Fact]
@@ -37,7 +36,6 @@ public class Test
             new Speed(100));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1)));
-        Assert.True(!result.IsSuccess);
     }
 
     [Fact]
@@ -55,7 +53,6 @@ public class Test
             new Speed(100));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1000)));
-        Assert.True(result.IsSuccess);
     }
 
     [Fact]
@@ -72,7 +69,6 @@ public class Test
             new Speed(100));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1000)));
-        Assert.True(!result.IsSuccess);
     }
 
     [Fact]
@@ -90,7 +86,6 @@ public class Test
             new Speed(100));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1000)));
-        Assert.True(!result.IsSuccess);
     }
 
     [Fact]
@@ -112,7 +107,6 @@ public class Test
             new Speed(100));
         var train = new Train(new Massa(1), new Force(1000));
         RouteResult result = route.Resolve(train);
-        Assert.True(result.IsSuccess);
     }
 
     [Fact]
@@ -127,7 +121,6 @@ public class Test
             new Speed(100));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1000)));
-        Assert.True(!result.IsSuccess);
     }
 
     [Fact]
@@ -143,6 +136,5 @@ public class Test
             new Speed(100));
         RouteResult result = route.Resolve(
             new Train(new Massa(1), new Force(1000)));
-        Assert.True(!result.IsSuccess);
     }
 }

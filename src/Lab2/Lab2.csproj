@@ -4,4 +4,13 @@
         <RootNamespace>Itmo.ObjectOrientedProgramming.Lab2</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="Addressee\" />
+      <Folder Include="Archivator\" />
+      <Folder Include="Formatter\" />
+      <Folder Include="NotificationSystem\" />
+      <Folder Include="Topic\" />
+      <Folder Include="User\" />
+    </ItemGroup>
+
 </Project>

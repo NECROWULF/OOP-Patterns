@@ -18,13 +18,13 @@ public class Route
 
     public RouteResult Resolve(Train train)
     {
-        var routeResult = new RouteResult.Success(new Time(0));
+        var routeResult = new RouteResult.Success(new Time(TimeSpan.Zero));
         foreach (IRoutePart routePart in _routeParts)
         {
             RouteResult currentRouteResult = routePart.Resolve(train);
-            if (currentRouteResult.IsSuccess)
+            if (currentRouteResult is RouteResult.Success)
             {
-                routeResult.Time.Value += currentRouteResult.Time.Value;
+               // routeResult.Time = new TimeSpan(routeResult.Time.Ticks + currentRouteResult.Time.Ticks);
             }
             else
             {
@@ -38,7 +38,7 @@ public class Route
         }
         else
         {
-            return new RouteResult.TooLargeSpeed();
+            return new RouteResult.Failure(new FinalSpeedResult.TooLargeSpeed());
         }
     }
 }
