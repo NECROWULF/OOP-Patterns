@@ -1,10 +1,11 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Units;
+using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
 public class Table
 {
-    public static int TableLimit { get; private set; } = 7;
+    public int TableLimit { get; private set; } = 7;
 
     public Table()
     {
@@ -41,10 +42,10 @@ public class Table
 
     public Unit GetRandomUnit()
     {
-        var random = new Random();
-        #pragma warning disable CA5394
-        int index = random.Next(Units.Count);
-        #pragma warning restore CA5394
+        byte[] indexBytes = new byte[4];
+        RandomNumberGenerator.Fill(indexBytes);
+        int index = BitConverter.ToInt32(indexBytes);
+
         return Units[index];
     }
 
