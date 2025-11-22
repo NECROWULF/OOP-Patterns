@@ -16,7 +16,7 @@ public class Battle
     {
         Table table1 = Player1.Table.Clone();
         Table table2 = Player2.Table.Clone();
-        while (true)
+        while (table1.CountUnits() > 0 && table2.CountUnits() > 0)
         {
             if (table1.CountUnits() > 0)
             {
@@ -50,6 +50,8 @@ public class Battle
                 return new BattleResult.Victory(Player1);
             }
         }
+
+        return new BattleResult.Draw(); // unreachable
     }
 
     public abstract record BattleResult
