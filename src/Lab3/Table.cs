@@ -42,9 +42,16 @@ public class Table
 
     public Unit GetRandomUnit()
     {
+        if (Units.Count == 0)
+        {
+            throw new EmptyTableException();
+        }
+
         byte[] indexBytes = new byte[4];
         RandomNumberGenerator.Fill(indexBytes);
         int index = BitConverter.ToInt32(indexBytes);
+
+        index = Math.Abs(index) % Units.Count;
 
         return Units[index];
     }
@@ -52,4 +59,6 @@ public class Table
     public int CountUnits() => Units.Count;
 
     public class TableLimitException : Exception;
+
+    public class EmptyTableException : Exception;
 }

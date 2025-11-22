@@ -63,12 +63,18 @@ public class Battle
 
     private void Attack(Table attacker, Table defender)
     {
-        Units.Unit attackerUnit = attacker.GetRandomUnit();
-        Units.Unit defenderUnit = defender.GetRandomUnit();
-        attackerUnit.Attack(defenderUnit);
-        if (defenderUnit.Health.Value == 0)
+        try
         {
-            defender.RemoveUnit(defenderUnit);
+            Units.Unit attackerUnit = attacker.GetRandomUnit();
+            Units.Unit defenderUnit = defender.GetRandomUnit();
+            attackerUnit.Attack(defenderUnit);
+            if (defenderUnit.Health.Value == 0)
+            {
+                defender.RemoveUnit(defenderUnit);
+            }
+        }
+        catch (Table.EmptyTableException)
+        {
         }
     }
 }
