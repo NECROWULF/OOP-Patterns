@@ -2,32 +2,49 @@ using Itmo.ObjectOrientedProgramming.Lab3.Units;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modificators;
 
-public class AttackMaster : Unit
+public class AttackMaster : IUnit
 {
-    public AttackMaster(Unit unit) : base(unit.Health, unit.Power)
+    private readonly IUnit _unit;
+
+    public AttackMaster(IUnit unit)
     {
-        Unit = unit;
+        _unit = unit;
     }
 
-    private Unit Unit { get; set; }
-
-    public override void Attack(Unit unit)
+    public void Attack(IUnit unit)
     {
-        Unit.Attack(unit);
+        _unit.Attack(unit);
         if (unit.Health.Value > 0)
         {
-            Unit.Attack(unit);
+            _unit.Attack(unit);
         }
     }
 
-    public override Unit Clone()
+    public void TakeDamage(int damage)
     {
-        return new AttackMaster(Unit.Clone());
+        _unit.TakeDamage(damage);
+    }
+
+    public Health Health
+    {
+        get => _unit.Health;
+        set => _unit.Health = value;
+    }
+
+    public Power Power
+    {
+        get => _unit.Power;
+        set => _unit.Power = value;
+    }
+
+    public IUnit Clone()
+    {
+        return new AttackMaster(_unit.Clone());
     }
 
     public class Factory : IModificatorFactory<AttackMaster>
     {
-        public Unit Create(Unit unit)
+        public IUnit Create(IUnit unit)
         {
             return new AttackMaster(unit);
         }

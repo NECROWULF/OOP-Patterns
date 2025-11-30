@@ -9,25 +9,25 @@ public class Table
 
     public Table()
     {
-        Units = new List<Unit>();
+        _units = new List<IUnit>();
     }
 
-    private List<Unit> Units { get; init; }
+    private readonly List<IUnit> _units;
 
-    public void AddUnit(Unit unit)
+    public void AddUnit(IUnit unit)
     {
-        if (Units.Count >= TableLimit)
+        if (_units.Count >= TableLimit)
         {
             throw new TableLimitException();
         }
 
-        Units.Add(unit);
+        _units.Add(unit);
     }
 
     public Table Clone()
     {
         var result = new Table();
-        foreach (Unit unit in Units)
+        foreach (IUnit unit in _units)
         {
             result.AddUnit(unit.Clone());
         }
@@ -35,30 +35,33 @@ public class Table
         return result;
     }
 
-    public void RemoveUnit(Unit unit) // by link
+    public void RemoveUnit(IUnit unit) // by link
     {
-        Units.Remove(unit);
+        _units.Remove(unit);
     }
 
-    public Unit GetRandomUnit()
+    public IUnit? GetAttackerUnit()
     {
-        if (Units.Count == 0)
-        {
-            throw new EmptyTableException();
-        }
+        return GetRandomUnit();
+    }
 
+    public IUnit? GetDefenderUnit()
+    {
+
+    }
+
+    private int GetRandomUnitIndex()
+    {
         byte[] indexBytes = new byte[4];
         RandomNumberGenerator.Fill(indexBytes);
         int index = BitConverter.ToInt32(indexBytes);
 
-        index = Math.Abs(index) % Units.Count;
+        index = Math.Abs(index) % _units.Count;
 
-        return Units[index];
+        return index;
     }
 
-    public int CountUnits() => Units.Count;
+    public int CountUnits => _units.Count;
 
     public class TableLimitException : Exception;
-
-    public class EmptyTableException : Exception;
 }

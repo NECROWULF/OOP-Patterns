@@ -1,10 +1,12 @@
+using Itmo.ObjectOrientedProgramming.Lab3.Units;
+
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
 public class Battle
 {
-    public Player Player1 { get; set; }
+    public Player Player1 { get; private set; }
 
-    public Player Player2 { get; set; }
+    public Player Player2 { get; private set; }
 
     public Battle(Player player1, Player player2)
     {
@@ -63,18 +65,13 @@ public class Battle
 
     private void Attack(Table attacker, Table defender)
     {
-        try
-        {
-            Units.Unit attackerUnit = attacker.GetRandomUnit();
-            Units.Unit defenderUnit = defender.GetRandomUnit();
-            attackerUnit.Attack(defenderUnit);
-            if (defenderUnit.Health.Value == 0)
+        IUnit? attackerUnit = attacker.GetAttackerUnit();
+        IUnit? defenderUnit = defender.GetDefenderUnit();
+        attackerUnit.Attack(defenderUnit);
+        if (defenderUnit.Health.Value == 0)
             {
                 defender.RemoveUnit(defenderUnit);
             }
-        }
-        catch (Table.EmptyTableException)
-        {
         }
     }
 }

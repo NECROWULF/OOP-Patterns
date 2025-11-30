@@ -10,7 +10,7 @@ public sealed class BattleAnalytic : Unit
     {
     }
 
-    public override void Attack(Unit unit)
+    public override void Attack(IUnit unit)
     {
         Power = new Power(Power.Value + 2);
         base.Attack(unit);

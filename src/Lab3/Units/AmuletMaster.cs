@@ -32,7 +32,7 @@ public sealed class AmuletMaster : Unit
             new Power(Power));
     }
 
-    public override void Attack(Unit unit)
+    public override void Attack(IUnit unit)
     {
         _thisUnit.Attack(unit);
     }

@@ -22,14 +22,8 @@ public record Health
         {
             return;
         }
-        else if (Value < delta)
-        {
-            Value = 0;
-        }
-        else
-        {
-            Value -= delta;
-        }
+
+        Value = Value < delta ? 0 : Value - delta;
     }
 
     public Health(Health other)

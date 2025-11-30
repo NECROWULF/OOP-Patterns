@@ -10,9 +10,8 @@ public class Test
     public void InitialTest()
     {
         var builder = new UnitBuilder<MimicChest>();
-        Unit unit = builder
+        IUnit unit = builder
             .ApplyModificator(new MagicShield.Factory())
-            .CastSpell(new Unit.HealthSpell())
             .Build();
         Assert.True(unit.Health.Value == 6);
     }
@@ -21,9 +20,8 @@ public class Test
     public void BattleTest()
     {
         var builder = new UnitBuilder<MimicChest>();
-        Unit unit = builder
+        IUnit unit = builder
             .ApplyModificator(new MagicShield.Factory())
-            .CastSpell(new Unit.HealthSpell())
             .Build();
         var player1 = new Player();
         var player2 = new Player();

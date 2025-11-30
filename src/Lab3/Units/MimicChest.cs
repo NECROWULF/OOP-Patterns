@@ -10,7 +10,7 @@ public sealed class MimicChest : Unit
     {
     }
 
-    public override void Attack(Unit unit)
+    public override void Attack(IUnit unit)
     {
         if (unit.Power.Value > Power.Value)
         {
