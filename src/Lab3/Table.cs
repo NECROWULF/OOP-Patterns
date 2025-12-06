@@ -1,5 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab3.Spells;
 using Itmo.ObjectOrientedProgramming.Lab3.Units;
-using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
@@ -14,14 +14,45 @@ public class Table
 
     private readonly List<IUnit> _units;
 
-    public void AddUnit(IUnit unit)
+    public IReadOnlyCollection<IUnit> Units => _units.AsReadOnly();
+
+    public ICollection<IUnit> GetAttackerUnits()
+    {
+        var result = new List<IUnit>();
+        foreach (IUnit unit in _units)
+        {
+            if (unit.Health.Value > 0 && unit.Power.Value > 0)
+            {
+                result.Add(unit);
+            }
+        }
+
+        return result;
+    }
+
+    public ICollection<IUnit> GetDefenderUnits()
+    {
+        var result = new List<IUnit>();
+        foreach (IUnit unit in _units)
+        {
+            if (unit.Health.Value > 0)
+            {
+                result.Add(unit);
+            }
+        }
+
+        return result;
+    }
+
+    public AddUnitToTableResult AddUnit(IUnit unit)
     {
         if (_units.Count >= TableLimit)
         {
-            throw new TableLimitException();
+            return new AddUnitToTableResult.TooLargeTable();
         }
 
         _units.Add(unit);
+        return new AddUnitToTableResult.Success();
     }
 
     public Table Clone()
@@ -35,33 +66,16 @@ public class Table
         return result;
     }
 
-    public void RemoveUnit(IUnit unit) // by link
+    public ApplySpellResult ApplySpell(IUnit unit, ISpell spell)
     {
-        _units.Remove(unit);
+        int index = _units.IndexOf(unit);
+        if (index == -1)
+        {
+            return new ApplySpellResult.UnitIsntFound();
+        }
+
+        _units[index] = spell.Cast(unit);
+
+        return new ApplySpellResult.Success();
     }
-
-    public IUnit? GetAttackerUnit()
-    {
-        return GetRandomUnit();
-    }
-
-    public IUnit? GetDefenderUnit()
-    {
-
-    }
-
-    private int GetRandomUnitIndex()
-    {
-        byte[] indexBytes = new byte[4];
-        RandomNumberGenerator.Fill(indexBytes);
-        int index = BitConverter.ToInt32(indexBytes);
-
-        index = Math.Abs(index) % _units.Count;
-
-        return index;
-    }
-
-    public int CountUnits => _units.Count;
-
-    public class TableLimitException : Exception;
 }

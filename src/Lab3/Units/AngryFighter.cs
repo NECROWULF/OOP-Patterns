@@ -6,10 +6,6 @@ public sealed class AngryFighter : Unit
     {
     }
 
-    public AngryFighter() : base(new Health(6), new Power(1))
-    {
-    }
-
     public override void TakeDamage(int damage)
     {
         base.TakeDamage(damage);
@@ -19,8 +15,28 @@ public sealed class AngryFighter : Unit
         }
     }
 
-    public override Unit Clone()
+    public override IUnit Clone()
     {
-        throw new NotImplementedException();
+        return new AngryFighter(Health, Power);
+    }
+
+    public class Builder : UnitBuilder
+    {
+        public override IUnit Build()
+        {
+            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
+            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            return ApplyModificators(new AngryFighter(UnitHealth.Value, UnitPower.Value));
+        }
+    }
+
+    public class Director : IUnitBilderDirector
+    {
+        public UnitBuilder Direct(UnitBuilder builder)
+        {
+            return builder
+                .WithHealth(new Health(6))
+                .WithPower(new Power(1));
+        }
     }
 }

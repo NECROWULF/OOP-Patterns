@@ -1,12 +1,12 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3.Units;
 
-public abstract class Unit : IUnit
+public class Unit : IUnit
 {
     public Health Health { get; set; }
 
     public Power Power { get; set; }
 
-    protected Unit(Health health, Power power)
+    public Unit(Health health, Power power)
     {
         Health = health;
         Power = power;
@@ -22,5 +22,8 @@ public abstract class Unit : IUnit
         Health.Decrease(damage);
     }
 
-    public abstract IUnit Clone();
+    public virtual IUnit Clone()
+    {
+        return new Unit(Health, Power);
+    }
 }

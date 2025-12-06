@@ -2,43 +2,66 @@ using Itmo.ObjectOrientedProgramming.Lab3.Modificators;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Units;
 
-public sealed class AmuletMaster : Unit
+public sealed class AmuletMaster : IUnit
 {
-    private sealed class NakedAmuletMaster : Unit
-    {
-        public NakedAmuletMaster(Health health, Power power) : base(health, power)
-        {
-        }
+    private readonly IUnit _thisUnit;
 
-        public override Unit Clone()
-        {
-            return new NakedAmuletMaster(
-                new Health(Health),
-                new Power(Power));
-        }
+    public Health Health
+    {
+        get => _thisUnit.Health;
+        set => _thisUnit.Health = value;
     }
 
-    private readonly Unit _thisUnit;
-
-    public AmuletMaster(Health health, Power power) : base(health, power)
+    public Power Power
     {
-        _thisUnit = new MagicShield(new AttackMaster(new NakedAmuletMaster(health, power)));
+        get => _thisUnit.Power;
+        set => _thisUnit.Power = value;
     }
 
-    public override Unit Clone()
+    public AmuletMaster(Health health, Power power) : this(new Unit(health, power))
+    {
+        _thisUnit = new MagicShield(new AttackMaster(_thisUnit));
+    }
+
+    private AmuletMaster(IUnit thisUnit)
+    {
+        _thisUnit = thisUnit;
+    }
+
+    public IUnit Clone()
     {
         return new AmuletMaster(
-            new Health(Health),
-            new Power(Power));
+            Health,
+            Power);
     }
 
-    public override void Attack(IUnit unit)
+    public void Attack(IUnit unit)
     {
         _thisUnit.Attack(unit);
     }
 
-    public override void TakeDamage(int damage)
+    public void TakeDamage(int damage)
     {
         _thisUnit.TakeDamage(damage);
+    }
+
+    public class Builder : UnitBuilder
+    {
+        public override IUnit Build()
+        {
+            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
+            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            return ApplyModificators(new AmuletMaster(UnitHealth.Value, UnitPower.Value));
+        }
+    }
+
+    public class Director : IUnitBilderDirector
+    {
+        public UnitBuilder Direct(UnitBuilder builder)
+        {
+            return builder
+                .WithHealth(new Health(2))
+                .WithPower(new Power(2));
+        }
     }
 }

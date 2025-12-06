@@ -9,8 +9,9 @@ public sealed class UndeadHorror : Unit
         _wasReborned = false;
     }
 
-    public UndeadHorror() : this(new Health(4), new Power(4))
+    private UndeadHorror(Health health, Power power, bool wasReborned) : base(health, power)
     {
+        _wasReborned = wasReborned;
     }
 
     public override void TakeDamage(int damage)
@@ -23,10 +24,28 @@ public sealed class UndeadHorror : Unit
         }
     }
 
-    public override Unit Clone()
+    public override IUnit Clone()
     {
-        return new UndeadHorror(
-            new Health(Health),
-            new Power(Power));
+        return new UndeadHorror(Health, Power, _wasReborned);
+    }
+
+    public class Builder : UnitBuilder
+    {
+        public override IUnit Build()
+        {
+            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
+            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            return ApplyModificators(new AngryFighter(UnitHealth.Value, UnitPower.Value));
+        }
+    }
+
+    public class Director : IUnitBilderDirector
+    {
+        public UnitBuilder Direct(UnitBuilder builder)
+        {
+            return builder
+                .WithHealth(new Health(4))
+                .WithPower(new Power(4));
+        }
     }
 }

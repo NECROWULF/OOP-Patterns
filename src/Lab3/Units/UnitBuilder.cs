@@ -2,24 +2,50 @@ using Itmo.ObjectOrientedProgramming.Lab3.Modificators;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Units;
 
-public class UnitBuilder<TUnit> where TUnit : Unit, new()
+public abstract class UnitBuilder
 {
-    protected IUnit Unit { get; set; }
+    private readonly List<IModificatorFactory> _modificators;
 
-    public UnitBuilder()
+    protected UnitBuilder()
     {
-        Unit = new TUnit();
+        _modificators = new List<IModificatorFactory>();
     }
 
-    public UnitBuilder<TUnit> ApplyModificator<TModificator>(
-        IModificatorFactory<TModificator> modificatorFactory)
+    protected Power? UnitPower { get; set; }
+
+    protected Health? UnitHealth { get; set; }
+
+    public UnitBuilder WithHealth(Health health)
     {
-        Unit = modificatorFactory.Create(Unit);
+        UnitHealth = health;
         return this;
     }
 
-    public IUnit Build()
+    public UnitBuilder WithPower(Power power)
     {
-        return Unit;
+        UnitPower = power;
+        return this;
     }
+
+    public abstract IUnit Build();
+
+    public UnitBuilder ApplyModificator(IModificatorFactory modificator)
+    {
+        _modificators.Add(modificator);
+        return this;
+    }
+
+    protected IUnit ApplyModificators(IUnit unit)
+    {
+        foreach (IModificatorFactory modificator in _modificators)
+        {
+            unit = modificator.ApplyModificator(unit);
+        }
+
+        return unit;
+    }
+
+    public class HealthIsNotDeclaredException : Exception;
+
+    public class PowerIsNotDeclaredException : Exception;
 }

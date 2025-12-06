@@ -1,8 +1,8 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Units;
 
-namespace Itmo.ObjectOrientedProgramming.Lab3;
+namespace Itmo.ObjectOrientedProgramming.Lab3.Spells;
 
 public interface ISpell
 {
-    void Cast(Unit unit);
+    IUnit Cast(IUnit unit);
 }

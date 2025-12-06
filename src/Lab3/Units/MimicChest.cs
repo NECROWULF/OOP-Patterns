@@ -6,10 +6,6 @@ public sealed class MimicChest : Unit
     {
     }
 
-    public MimicChest() : base(new Health(1), new Power(1))
-    {
-    }
-
     public override void Attack(IUnit unit)
     {
         if (unit.Power.Value > Power.Value)
@@ -25,10 +21,30 @@ public sealed class MimicChest : Unit
         base.Attack(unit);
     }
 
-    public override Unit Clone()
+    public override IUnit Clone()
     {
         return new MimicChest(
-            new Health(Health),
-            new Power(Power));
+            Health,
+            Power);
+    }
+
+    public class Builder : UnitBuilder
+    {
+        public override IUnit Build()
+        {
+            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
+            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            return ApplyModificators(new MimicChest(UnitHealth.Value, UnitPower.Value));
+        }
+    }
+
+    public class Director : IUnitBilderDirector
+    {
+        public UnitBuilder Direct(UnitBuilder builder)
+        {
+            return builder
+                .WithHealth(new Health(1))
+                .WithPower(new Power(1));
+        }
     }
 }

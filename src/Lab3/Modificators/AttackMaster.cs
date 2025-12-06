@@ -42,9 +42,9 @@ public class AttackMaster : IUnit
         return new AttackMaster(_unit.Clone());
     }
 
-    public class Factory : IModificatorFactory<AttackMaster>
+    public class Factory : IModificatorFactory
     {
-        public IUnit Create(IUnit unit)
+        public IUnit ApplyModificator(IUnit unit)
         {
             return new AttackMaster(unit);
         }

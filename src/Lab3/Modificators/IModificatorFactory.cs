@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab3.Units;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modificators;
 
-public interface IModificatorFactory<TModificator>
+public interface IModificatorFactory
 {
-    IUnit Create(IUnit unit);
+    IUnit ApplyModificator(IUnit unit);
 }

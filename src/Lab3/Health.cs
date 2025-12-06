@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public record Health
+public record struct Health
 {
     public int Value { get; private set; }
 
@@ -23,11 +23,6 @@ public record Health
             return;
         }
 
-        Value = Value < delta ? 0 : Value - delta;
-    }
-
-    public Health(Health other)
-    {
-        Value = other.Value;
+        Value = (Value < delta) ? 0 : Value - delta;
     }
 }

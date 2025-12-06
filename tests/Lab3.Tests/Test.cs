@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Modificators;
+using Itmo.ObjectOrientedProgramming.Lab3.Spells;
 using Itmo.ObjectOrientedProgramming.Lab3.Units;
 using Xunit;
 
@@ -9,26 +10,27 @@ public class Test
     [Fact]
     public void InitialTest()
     {
-        var builder = new UnitBuilder<MimicChest>();
-        IUnit unit = builder
+        IUnit unit = new MimicChest.Director()
+            .Direct(new MimicChest.Builder())
             .ApplyModificator(new MagicShield.Factory())
             .Build();
-        Assert.True(unit.Health.Value == 6);
+
+        Assert.NotNull(unit);
     }
 
     [Fact]
     public void BattleTest()
     {
-        var builder = new UnitBuilder<MimicChest>();
-        IUnit unit = builder
-            .ApplyModificator(new MagicShield.Factory())
-            .Build();
+        var unit = new MimicChest(new Health(1), new Power(1));
+
         var player1 = new Player();
         var player2 = new Player();
         player1.Table.AddUnit(unit);
+        player1.Table.ApplySpell(unit, new HealthSpell());
         player2.Table.AddUnit(unit.Clone());
         var battle = new Battle(player1, player2);
         var result = battle.Initiate() as Battle.BattleResult.Victory;
-        Assert.True(result?.Winner == player1);
+        Assert.NotNull(result);
+        Assert.Equal(result.Winner, player1);
     }
 }

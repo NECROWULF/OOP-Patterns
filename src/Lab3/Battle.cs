@@ -1,77 +1,97 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Units;
+using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
 public class Battle
 {
-    public Player Player1 { get; private set; }
+    private readonly Player _player1;
 
-    public Player Player2 { get; private set; }
+    private readonly Player _player2;
 
     public Battle(Player player1, Player player2)
     {
-        Player1 = player1;
-        Player2 = player2;
+        _player1 = player1;
+        _player2 = player2;
     }
 
     public BattleResult Initiate()
     {
-        Table table1 = Player1.Table.Clone();
-        Table table2 = Player2.Table.Clone();
-        while (table1.CountUnits() > 0 && table2.CountUnits() > 0)
+        Table attacker = _player1.Table.Clone();
+        Table defender = _player2.Table.Clone();
+        Player turn = _player1;
+        bool possibleDraw = false;
+        while (true)
         {
-            if (table1.CountUnits() > 0)
+            AttackResult attackResult = Attack(attacker, defender);
+            if (attackResult is AttackResult.AttackerNotFound)
             {
-                if (table2.CountUnits() > 0)
+                if (possibleDraw)
                 {
-                    Attack(table1, table2);
+                    return new BattleResult.Draw();
                 }
                 else
                 {
-                    return new BattleResult.Victory(Player1);
+                    possibleDraw = true;
                 }
             }
-            else
+            else if (attackResult is AttackResult.DefenderNotFound)
             {
-                return new BattleResult.Victory(Player2);
+                return new BattleResult.Victory(turn);
+            }
+            else if (attackResult is AttackResult.Success)
+            {
+                possibleDraw = false;
             }
 
-            if (table2.CountUnits() > 0)
-            {
-                if (table1.CountUnits() > 0)
-                {
-                    Attack(table2, table1);
-                }
-                else
-                {
-                    return new BattleResult.Victory(Player2);
-                }
-            }
-            else
-            {
-                return new BattleResult.Victory(Player1);
-            }
+            turn = (turn == _player1) ? _player2 : _player1;
+            (attacker, defender) = (defender, attacker);
         }
-
-        return new BattleResult.Draw(); // unreachable
     }
 
     public abstract record BattleResult
     {
-        public record Draw : BattleResult;
+        private BattleResult()
+        {
+        }
 
-        public record Victory(Player Winner) : BattleResult;
+        public sealed record Draw : BattleResult;
+
+        public sealed record Victory(Player Winner) : BattleResult;
     }
 
-    private void Attack(Table attacker, Table defender)
+    private AttackResult Attack(Table attacker, Table defender)
     {
-        IUnit? attackerUnit = attacker.GetAttackerUnit();
-        IUnit? defenderUnit = defender.GetDefenderUnit();
-        attackerUnit.Attack(defenderUnit);
-        if (defenderUnit.Health.Value == 0)
-            {
-                defender.RemoveUnit(defenderUnit);
-            }
+        IUnit? attackerUnit = ChooseUnit(attacker.GetAttackerUnits());
+        if (attackerUnit == null)
+        {
+            return new AttackResult.AttackerNotFound();
         }
+
+        IUnit? defenderUnit = ChooseUnit(defender.GetDefenderUnits());
+        if (defenderUnit == null)
+        {
+            return new AttackResult.DefenderNotFound();
+        }
+
+        attackerUnit.Attack(defenderUnit);
+
+        return new AttackResult.Success();
+    }
+
+    private IUnit? ChooseUnit(ICollection<IUnit> units)
+    {
+        if (units.Count == 0) return null;
+        int index = RandomNumberGenerator.GetInt32(0, units.Count);
+        return units.ToList()[index];
+    }
+
+    private abstract record AttackResult
+    {
+        public sealed record Success : AttackResult;
+
+        public sealed record AttackerNotFound : AttackResult;
+
+        public sealed record DefenderNotFound : AttackResult;
     }
 }

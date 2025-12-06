@@ -2,23 +2,46 @@ using Itmo.ObjectOrientedProgramming.Lab3.Units;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modificators;
 
-public class MagicShield : Unit
+public class MagicShield : IUnit
 {
-    private readonly IUnit _unit;
-
-    public bool HasShield { get; private set; }
-
-    public MagicShield(IUnit unit) : base(unit.Health, unit.Power)
+    public Health Health
     {
-        _unit = unit;
-        HasShield = true;
+        get => _unit.Health;
+        set => _unit.Health = value;
     }
 
-    public override void TakeDamage(int damage)
+    public Power Power
     {
-        if (HasShield)
+        get => _unit.Power;
+        set => _unit.Power = value;
+    }
+
+    private readonly IUnit _unit;
+
+    private bool _hasShield;
+
+    public MagicShield(IUnit unit)
+    {
+        _unit = unit;
+        _hasShield = true;
+    }
+
+    private MagicShield(IUnit unit, bool hasShield)
+    {
+        _unit = unit;
+        _hasShield = hasShield;
+    }
+
+    public void Attack(IUnit unit)
+    {
+        _unit.Attack(unit);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (_hasShield)
         {
-            HasShield = false;
+            _hasShield = false;
         }
         else
         {
@@ -26,14 +49,14 @@ public class MagicShield : Unit
         }
     }
 
-    public override IUnit Clone()
+    public IUnit Clone()
     {
-        return new MagicShield(_unit.Clone());
+        return new MagicShield(_unit.Clone(), _hasShield);
     }
 
-    public class Factory : IModificatorFactory<MagicShield>
+    public class Factory : IModificatorFactory
     {
-        public IUnit Create(IUnit unit)
+        public IUnit ApplyModificator(IUnit unit)
         {
             return new MagicShield(unit);
         }
