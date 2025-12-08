@@ -31,8 +31,8 @@ public sealed class AmuletMaster : IUnit
     public IUnit Clone()
     {
         return new AmuletMaster(
-            Health,
-            Power);
+            Health.Clone(),
+            Power.Clone());
     }
 
     public void Attack(IUnit unit)
@@ -51,7 +51,7 @@ public sealed class AmuletMaster : IUnit
         {
             if (UnitHealth == null) throw new HealthIsNotDeclaredException();
             if (UnitPower == null) throw new PowerIsNotDeclaredException();
-            return ApplyModificators(new AmuletMaster(UnitHealth.Value, UnitPower.Value));
+            return ApplyModificators(new AmuletMaster(UnitHealth, UnitPower));
         }
     }
 

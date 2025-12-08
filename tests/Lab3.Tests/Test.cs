@@ -29,7 +29,7 @@ public class Test
         player1.Table.ApplySpell(unit, new HealthSpell());
         player2.Table.AddUnit(unit.Clone());
         var battle = new Battle(player1, player2);
-        var result = battle.Initiate() as Battle.BattleResult.Victory;
+        var result = battle.Initiate() as BattleResult.Victory;
         Assert.NotNull(result);
         Assert.Equal(result.Winner, player1);
     }

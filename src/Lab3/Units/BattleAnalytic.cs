@@ -15,8 +15,8 @@ public sealed class BattleAnalytic : Unit
     public override IUnit Clone()
     {
         return new BattleAnalytic(
-            Health,
-            Power);
+            Health.Clone(),
+            Power.Clone());
     }
 
     public class Builder : UnitBuilder
@@ -25,7 +25,7 @@ public sealed class BattleAnalytic : Unit
         {
             if (UnitHealth == null) throw new HealthIsNotDeclaredException();
             if (UnitPower == null) throw new PowerIsNotDeclaredException();
-            return ApplyModificators(new BattleAnalytic(UnitHealth.Value, UnitPower.Value));
+            return ApplyModificators(new BattleAnalytic(UnitHealth, UnitPower));
         }
     }
 

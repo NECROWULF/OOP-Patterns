@@ -1,8 +1,8 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public record struct Health
+public class Health
 {
-    public int Value { get; private set; }
+    public int Value { get; init; }
 
     public Health(int value)
     {
@@ -16,13 +16,18 @@ public record struct Health
         }
     }
 
-    public void Decrease(int delta)
+    public Health Decrease(int delta)
     {
         if (delta < 0)
         {
-            return;
+            return new Health(Value);
         }
 
-        Value = (Value < delta) ? 0 : Value - delta;
+        return new Health((Value < delta) ? 0 : Value - delta);
+    }
+
+    public Health Clone()
+    {
+        return new Health(Value);
     }
 }

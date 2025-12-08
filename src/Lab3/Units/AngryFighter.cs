@@ -17,7 +17,7 @@ public sealed class AngryFighter : Unit
 
     public override IUnit Clone()
     {
-        return new AngryFighter(Health, Power);
+        return new AngryFighter(Health.Clone(), Power.Clone());
     }
 
     public class Builder : UnitBuilder
@@ -26,7 +26,7 @@ public sealed class AngryFighter : Unit
         {
             if (UnitHealth == null) throw new HealthIsNotDeclaredException();
             if (UnitPower == null) throw new PowerIsNotDeclaredException();
-            return ApplyModificators(new AngryFighter(UnitHealth.Value, UnitPower.Value));
+            return ApplyModificators(new AngryFighter(UnitHealth, UnitPower));
         }
     }
 

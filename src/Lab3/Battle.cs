@@ -19,7 +19,7 @@ public class Battle
     {
         Table attacker = _player1.Table.Clone();
         Table defender = _player2.Table.Clone();
-        Player turn = _player1;
+        Player turnPlayer = _player1;
         bool possibleDraw = false;
         while (true)
         {
@@ -37,27 +37,16 @@ public class Battle
             }
             else if (attackResult is AttackResult.DefenderNotFound)
             {
-                return new BattleResult.Victory(turn);
+                return new BattleResult.Victory(turnPlayer);
             }
             else if (attackResult is AttackResult.Success)
             {
                 possibleDraw = false;
             }
 
-            turn = (turn == _player1) ? _player2 : _player1;
+            turnPlayer = (turnPlayer == _player1) ? _player2 : _player1;
             (attacker, defender) = (defender, attacker);
         }
-    }
-
-    public abstract record BattleResult
-    {
-        private BattleResult()
-        {
-        }
-
-        public sealed record Draw : BattleResult;
-
-        public sealed record Victory(Player Winner) : BattleResult;
     }
 
     private AttackResult Attack(Table attacker, Table defender)
@@ -79,11 +68,11 @@ public class Battle
         return new AttackResult.Success();
     }
 
-    private IUnit? ChooseUnit(ICollection<IUnit> units)
+    private IUnit? ChooseUnit(IReadOnlyList<IUnit> units)
     {
         if (units.Count == 0) return null;
         int index = RandomNumberGenerator.GetInt32(0, units.Count);
-        return units.ToList()[index];
+        return units[index];
     }
 
     private abstract record AttackResult

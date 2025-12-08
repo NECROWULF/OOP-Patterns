@@ -19,11 +19,11 @@ public class Unit : IUnit
 
     public virtual void TakeDamage(int damage)
     {
-        Health.Decrease(damage);
+        Health = Health.Decrease(damage);
     }
 
     public virtual IUnit Clone()
     {
-        return new Unit(Health, Power);
+        return new Unit(Health.Clone(), Power.Clone());
     }
 }

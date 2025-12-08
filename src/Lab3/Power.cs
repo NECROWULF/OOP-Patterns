@@ -1,3 +1,16 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public record struct Power(int Value);
+public class Power
+{
+    public int Value { get; init; }
+
+    public Power(int value)
+    {
+        Value = value;
+    }
+
+    public Power Clone()
+    {
+        return new Power(Value);
+    }
+}

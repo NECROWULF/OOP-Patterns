@@ -11,9 +11,9 @@ public abstract class UnitBuilder
         _modificators = new List<IModificatorFactory>();
     }
 
-    protected Power? UnitPower { get; set; }
+    protected Power? UnitPower { get; private set; }
 
-    protected Health? UnitHealth { get; set; }
+    protected Health? UnitHealth { get; private set; }
 
     public UnitBuilder WithHealth(Health health)
     {

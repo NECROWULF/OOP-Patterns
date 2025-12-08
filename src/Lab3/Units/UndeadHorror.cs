@@ -26,7 +26,7 @@ public sealed class UndeadHorror : Unit
 
     public override IUnit Clone()
     {
-        return new UndeadHorror(Health, Power, _wasReborned);
+        return new UndeadHorror(Health.Clone(), Power.Clone(), _wasReborned);
     }
 
     public class Builder : UnitBuilder
@@ -35,7 +35,7 @@ public sealed class UndeadHorror : Unit
         {
             if (UnitHealth == null) throw new HealthIsNotDeclaredException();
             if (UnitPower == null) throw new PowerIsNotDeclaredException();
-            return ApplyModificators(new AngryFighter(UnitHealth.Value, UnitPower.Value));
+            return ApplyModificators(new AngryFighter(UnitHealth, UnitPower));
         }
     }
 

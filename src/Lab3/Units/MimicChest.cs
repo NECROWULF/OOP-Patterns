@@ -24,8 +24,8 @@ public sealed class MimicChest : Unit
     public override IUnit Clone()
     {
         return new MimicChest(
-            Health,
-            Power);
+            Health.Clone(),
+            Power.Clone());
     }
 
     public class Builder : UnitBuilder
@@ -34,7 +34,7 @@ public sealed class MimicChest : Unit
         {
             if (UnitHealth == null) throw new HealthIsNotDeclaredException();
             if (UnitPower == null) throw new PowerIsNotDeclaredException();
-            return ApplyModificators(new MimicChest(UnitHealth.Value, UnitPower.Value));
+            return ApplyModificators(new MimicChest(UnitHealth, UnitPower));
         }
     }
 

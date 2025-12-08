@@ -16,7 +16,7 @@ public class Table
 
     public IReadOnlyCollection<IUnit> Units => _units.AsReadOnly();
 
-    public ICollection<IUnit> GetAttackerUnits()
+    public IReadOnlyList<IUnit> GetAttackerUnits()
     {
         var result = new List<IUnit>();
         foreach (IUnit unit in _units)
@@ -30,7 +30,7 @@ public class Table
         return result;
     }
 
-    public ICollection<IUnit> GetDefenderUnits()
+    public IReadOnlyList<IUnit> GetDefenderUnits()
     {
         var result = new List<IUnit>();
         foreach (IUnit unit in _units)
