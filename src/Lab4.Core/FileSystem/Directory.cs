@@ -1,37 +1,37 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystem;
 
-public class Directory : FileSystemComponent, IDirectory
+public class Directory : FileSystemComponentHolder, IFileSystemComponent
 {
-    private readonly List<IFileSystemComponent> _fileSystemComponents;
-
-    public Directory(Filename name, Directory location) : base(name, location)
+    public Directory(Filename name, Directory location)
     {
-        _fileSystemComponents = new List<IFileSystemComponent>();
+        Name = name;
+        Location = location;
     }
 
-    public void AddFileSystemComponent(IFileSystemComponent fileSystemComponent)
+    public Filename Name { get; set; }
+
+    public Directory Location { get; }
+
+    public void Delete()
     {
-        while (FindFileSystemComponentByName(fileSystemComponent.Name) != null)
+        foreach (KeyValuePair<Filename, IFileSystemComponent> kv in FileSystemComponents)
         {
-            fileSystemComponent.Name = fileSystemComponent.Name.CreateCopyName();
+            kv.Value.Delete();
         }
     }
 
-    public void DeleteFileSystemComponent(IFileSystemComponent fileSystemComponent)
+    public void Move(Directory destination)
     {
-        _fileSystemComponents.Remove(fileSystemComponent);
+        throw new NotImplementedException();
     }
 
-    public IFileSystemComponent? FindFileSystemComponentByName(Filename name)
+    public void Show()
     {
-        foreach (IFileSystemComponent file in _fileSystemComponents)
-        {
-            if (file.Name == name)
-            {
-                return file;
-            }
-        }
+        throw new NotImplementedException();
+    }
 
-        return null;
+    public IFileSystemComponent Copy(Directory destination)
+    {
+        throw new NotImplementedException();
     }
 }
