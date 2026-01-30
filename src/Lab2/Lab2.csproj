@@ -2,6 +2,11 @@
 
     <PropertyGroup>
         <RootNamespace>Itmo.ObjectOrientedProgramming.Lab2</RootNamespace>
+        <LangVersion>preview</LangVersion>
     </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="NSubstitute" />
+    </ItemGroup>
 
 </Project>
