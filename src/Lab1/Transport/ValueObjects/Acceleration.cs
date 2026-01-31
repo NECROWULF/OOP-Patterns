@@ -1,16 +1,7 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.Transport.ValueObjects;
 
-public class Acceleration
+public record Acceleration(decimal Value)
 {
-    public Acceleration(decimal value)
-    {
-        Value = value;
-    }
-
-    public Acceleration(Force force, Massa massa)
-    {
-        Value = force.Value / massa.Value;
-    }
-
-    public decimal Value { get; set; }
+    public Acceleration(Force force, Massa massa) : this(force.Value / massa.Value)
+    { }
 }

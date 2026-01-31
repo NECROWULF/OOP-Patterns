@@ -8,7 +8,7 @@ public class Train
 {
     public Speed Speed { get; private set; }
 
-    public Acceleration Acceleration { get; set; }
+    public Acceleration Acceleration { get; private set; }
 
     public Massa Massa { get; private set; }
 
@@ -22,29 +22,41 @@ public class Train
         Speed = new Speed(0m);
     }
 
-    public Train(Train train)
-    {
-        throw new NotImplementedException();
-    }
+    private static readonly Time DeltaT = new Time(new TimeSpan(1));
 
-    private const decimal DeltaT = 1m;
-
-    public RouteResult ResolveWay(Way way)
+    public TrainResult ResolveWay(IWay way)
     {
-        var spentTime = new Time(0);
+        var spentTime = new Time(new TimeSpan(0));
         var passedDistance = new Distance(0m);
         while (passedDistance.Value < way.Distance.Value)
         {
             if (Speed.Value < 0 || (Acceleration.Value == 0 && Speed.Value == 0))
             {
-                return new RouteResult.NegativeSpeed();
+                return new TrainResult.InvalidSpeed();
             }
 
-            Speed.Value += Acceleration.Value * DeltaT;
-            passedDistance.Value += Speed.Value * DeltaT;
-            spentTime.Value += DeltaT;
+            Speed = new Speed(Speed, Acceleration, DeltaT);
+            passedDistance = new Distance(passedDistance, Speed, DeltaT);
+            spentTime = new Time(spentTime, DeltaT);
         }
 
-        return new RouteResult.Success(spentTime);
+        return new TrainResult.Success(spentTime);
+    }
+
+    public ApplyForceResult ApplyForce(Force force)
+    {
+        if (force.Value > MaxForce.Value)
+        {
+            return new ApplyForceResult.TooMuchForce();
+        }
+
+        Acceleration = new Acceleration(force, Massa);
+
+        return new ApplyForceResult.Success();
+    }
+
+    public void DeApplyForce()
+    {
+        Acceleration = new Acceleration(0m);
     }
 }

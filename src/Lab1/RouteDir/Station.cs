@@ -17,9 +17,9 @@ public class Station : IRoutePart
     {
         if (train.Speed.Value > MaxSpeed.Value)
         {
-            return new RouteResult.TooLargeSpeed();
+            return new RouteResult.Failure(new StationResult.TooLargeSpeed());
         }
 
-        return new RouteResult.Success(new Time(0));
+        return new RouteResult.Success(new Time(new TimeSpan(0)));
     }
 }

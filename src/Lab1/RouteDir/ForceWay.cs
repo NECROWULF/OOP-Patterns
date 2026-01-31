@@ -4,25 +4,39 @@ using Itmo.ObjectOrientedProgramming.Lab1.Transport.ValueObjects;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteDir;
 
-public class ForceWay : Way
+public class ForceWay : IWay
 {
     public Force Force { get; protected set; }
 
-    public ForceWay(Distance distance, Force force) : base(distance)
+    public ForceWay(Distance distance, Force force)
     {
+        Distance = distance;
         Force = force;
     }
 
-    public override RouteResult Resolve(Train train)
+    public RouteResult Resolve(Train train)
     {
-        if (train.MaxForce.Value < Force.Value)
+        ApplyForceResult applyForceResult = train.ApplyForce(Force);
+        if (applyForceResult is ApplyForceResult.TooMuchForce forceFailure)
         {
-            return new RouteResult.TooLargeForce();
+            return new RouteResult.Failure(forceFailure);
         }
 
-        train.Acceleration = new Acceleration(Force, train.Massa);
-        RouteResult result = train.ResolveWay(this);
-        train.Acceleration = new Acceleration(0m);
-        return result;
+        TrainResult result = train.ResolveWay(this);
+        train.DeApplyForce();
+        if (result is TrainResult.Success success)
+        {
+            return new RouteResult.Success(success.SpentTime);
+        }
+        else if (result is IFailure trainFailure)
+        {
+            return new RouteResult.Failure(trainFailure);
+        }
+        else
+        {
+            throw new Exception("Unexpected result type");
+        }
     }
+
+    public Distance Distance { get; }
 }

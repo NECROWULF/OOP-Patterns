@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab1.Transport;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteDir;
 
-public class Way : IRoutePart
+public class Way : IWay
 {
     public Way(Distance distance)
     {
@@ -14,6 +14,11 @@ public class Way : IRoutePart
 
     public virtual RouteResult Resolve(Train train)
     {
-        return train.ResolveWay(this);
+        if (train.ResolveWay(this) is TrainResult.Success)
+        {
+            return new RouteResult.Success(new Time(new TimeSpan(0)));
+        }
+
+        return new RouteResult.Success(new Time(new TimeSpan(0))); // TODO
     }
 }
