@@ -4,4 +4,21 @@
         <RootNamespace>Itmo.ObjectOrientedProgramming.Lab5</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+      <PackageReference Include="SourceKit.Generators.Builder" />
+      <PackageReference Include="SourceKit.Generators.Builder.Annotations" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="Application\Abstractions\Application.Abstractions.csproj" />
+      <Content Include="Application\Application\Application.csproj" />
+      <Content Include="Application\Contracts\Application.Contracts.csproj" />
+      <Content Include="Infrastructure\Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Include="Domain\Domain.csproj" />
+    </ItemGroup>
+
 </Project>

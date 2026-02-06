@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="..\Abstractions\Application.Abstractions.csproj" />
+        <ProjectReference Include="..\Contracts\Application.Contracts.csproj" />
+    </ItemGroup>
+</Project>
