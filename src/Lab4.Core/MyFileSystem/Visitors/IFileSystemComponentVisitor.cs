@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Visitors;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.Visitors;
 
 public interface IFileSystemComponentVisitor
 {

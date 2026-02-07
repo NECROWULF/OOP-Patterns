@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Visitors;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.Visitors;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
 

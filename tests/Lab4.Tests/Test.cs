@@ -1,5 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Visitors;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.Visitors;
 using Xunit;
 using Directory = Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.Directory;
 using File = Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.File;
@@ -41,7 +41,9 @@ public class Test
         var dir3 = new Directory(new Filename("dir3"), dir1);
         var dir4 = new Directory(new Filename("dir4"), dir3);
         var file5 = new File(new Filename("file5"), dir4);
-        root.Accept(new ShowTreeVisitor.Builder().WithTextWriter(writer).WithDepth(10).Build());
+        root.Accept(new ShowTreeVisitorBuilder()
+            .WithTextWriter(writer)
+            .WithDepth(10).Build());
         writer.Flush();
     }
 
