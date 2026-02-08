@@ -1,5 +1,5 @@
-using Itmo.ObjectOrientedProgramming.Lab5.Domain.Accounts;
-using Itmo.ObjectOrientedProgramming.Lab5.Domain.ValueObjects;
+using Lab5.Domain.Accounts;
+using Lab5.Domain.ValueObjects;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Tests;
@@ -7,7 +7,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Tests;
 public class Test
 {
     [Fact]
-    public void Tests()
+    public void DomainTests()
     {
         var account = new Account(AccountNumber.Default, new Pin(0000));
         account.DepositeMoney(new Money(10000000000));

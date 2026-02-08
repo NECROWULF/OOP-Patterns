@@ -16,6 +16,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\src\lab-5\Domain\Labwork5.Domain\Labwork5.Domain.csproj" />
       <ProjectReference Include="..\..\src\Lab5\Lab5.csproj" />
     </ItemGroup>
 

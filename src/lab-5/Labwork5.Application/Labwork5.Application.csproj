@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>Labwork.Application</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Labwork5.Application.Abstractions\Labwork5.Application.Abstractions.csproj" />
+      <ProjectReference Include="..\Labwork5.Application.Contracrs\Labwork5.Application.Contracrs.csproj" />
+    </ItemGroup>
+
+</Project>
