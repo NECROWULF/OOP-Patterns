@@ -24,7 +24,7 @@ public class Route
             RouteResult currentRouteResult = routePart.Resolve(train);
             if (currentRouteResult is RouteResult.Success)
             {
-               // routeResult.Time = new TimeSpan(routeResult.Time.Ticks + currentRouteResult.Time.Ticks);
+                // routeResult.Time = new TimeSpan(routeResult.Time.Ticks + currentRouteResult.Time.Ticks);
             }
             else
             {

@@ -8,5 +8,5 @@ public abstract record TrainResult
 
     public sealed record TooLargeForce : TrainResult, IFailure;
 
-    public sealed record InvalidSpeed : TrainResult,  IFailure;
+    public sealed record InvalidSpeed : TrainResult, IFailure;
 }

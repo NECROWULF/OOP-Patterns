@@ -17,5 +17,6 @@ public class Distance
     public decimal Value { get; init; }
 
     public Distance(Distance prevDistance, Speed speed, Time time) : this(
-        prevDistance.Value + (speed.Value * (decimal)time.TimeSpan.TotalSeconds)) { }
+        prevDistance.Value + (speed.Value * (decimal)time.TimeSpan.TotalSeconds))
+    { }
 }

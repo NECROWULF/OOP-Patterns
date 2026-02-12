@@ -10,5 +10,6 @@ public record Speed(decimal Value)
     }
 
     public Speed(Speed prevSpeed, Acceleration acceleration, Time time) : this(
-        prevSpeed.Value + (acceleration.Value * (decimal)time.TimeSpan.TotalSeconds)) { }
+        prevSpeed.Value + (acceleration.Value * (decimal)time.TimeSpan.TotalSeconds))
+    { }
 }
