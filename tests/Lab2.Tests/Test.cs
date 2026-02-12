@@ -11,7 +11,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Tests;
 public class Test
 {
     [Fact]
-    public void UnReadMessage()
+    public void UnreadMessage()
     {
         var user = new User();
         var message = new Message(new Header(string.Empty), new Body(string.Empty), Importance.High());
