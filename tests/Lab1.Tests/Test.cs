@@ -9,7 +9,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 public class Test
 {
     [Fact]
-    public static void Scenario1()
+    public static void Test1()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -23,7 +23,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario2()
+    public static void Test2()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -37,7 +37,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario3()
+    public static void Test3()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -53,7 +53,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario4()
+    public static void Test4()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -68,7 +68,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario5()
+    public static void Test5()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -84,7 +84,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario6()
+    public static void Test6()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -104,7 +104,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario7()
+    public static void Test7()
     {
         var route = new Route(
             new List<IRoutePart>
@@ -117,7 +117,7 @@ public class Test
     }
 
     [Fact]
-    public static void Scenario8()
+    public static void Test8()
     {
         var route = new Route(
             new List<IRoutePart>
