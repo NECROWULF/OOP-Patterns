@@ -22,9 +22,10 @@ public class Route
         foreach (IRoutePart routePart in _routeParts)
         {
             RouteResult currentRouteResult = routePart.Resolve(train);
-            if (currentRouteResult is RouteResult.Success)
+            if (currentRouteResult is RouteResult.Success success)
             {
-                // routeResult.Time = new TimeSpan(routeResult.Time.Ticks + currentRouteResult.Time.Ticks);
+                routeResult = new RouteResult.Success(
+                    new Time(routeResult.SpentTime, success.SpentTime));
             }
             else
             {

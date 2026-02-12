@@ -1,12 +1,13 @@
 using Itmo.ObjectOrientedProgramming.Lab1.RouteDir.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Transport;
 using Itmo.ObjectOrientedProgramming.Lab1.Transport.ValueObjects;
+using System.Diagnostics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteDir;
 
 public class ForceWay : IWay
 {
-    public Force Force { get; protected set; }
+    public Force Force { get; init; }
 
     public ForceWay(Distance distance, Force force)
     {
@@ -24,18 +25,12 @@ public class ForceWay : IWay
 
         TrainResult result = train.ResolveWay(this);
         train.DeApplyForce();
-        if (result is TrainResult.Success success)
+        return result switch
         {
-            return new RouteResult.Success(success.SpentTime);
-        }
-        else if (result is IFailure trainFailure)
-        {
-            return new RouteResult.Failure(trainFailure);
-        }
-        else
-        {
-            throw new Exception("Unexpected result type");
-        }
+            TrainResult.Success success => new RouteResult.Success(success.SpentTime),
+            IFailure trainFailure => new RouteResult.Failure(trainFailure),
+            _ => throw new UnreachableException(),
+        };
     }
 
     public Distance Distance { get; }
