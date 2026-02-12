@@ -17,7 +17,7 @@ public class Directory : IFileSystemComponent
 
         Name = name;
         Location = location;
-        _fileSystemComponents = new List<IFileSystemComponent>();
+        _fileSystemComponents = [];
         location.AddComponent(this);
     }
 
@@ -25,7 +25,7 @@ public class Directory : IFileSystemComponent
     {
         Name = name;
         Location = this;
-        _fileSystemComponents = new List<IFileSystemComponent>();
+        _fileSystemComponents = [];
     }
 
     public Filename Name { get; set; }
