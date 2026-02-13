@@ -1,4 +1,4 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.FileShowHandlers;
 

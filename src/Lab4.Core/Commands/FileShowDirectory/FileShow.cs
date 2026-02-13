@@ -1,6 +1,8 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
-public abstract record FileShow(Path Path) : ICommand
+public abstract record FileShow(string Path) : ICommand
 {
-    public abstract void Execute();
+    public abstract ExecutionResult Execute(Connection connection);
 }

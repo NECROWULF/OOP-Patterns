@@ -16,7 +16,7 @@ public class ConnectModeHandler : ConnectFlagHandler
             return new FlagParsingResult.Failure("Flag value is missing");
         }
 
-        if (Enum.TryParse<ConnectMode>(iterator.Current, true, out ConnectMode mode))
+        if (Enum.TryParse(iterator.Current, true, out ConnectMode mode))
         {
             builder.WithMode(mode);
             return new FlagParsingResult.Success();

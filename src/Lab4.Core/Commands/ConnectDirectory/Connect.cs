@@ -1,13 +1,15 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 
 public abstract record Connect : ICommand
 {
-    protected Connect(Path path)
+    protected Connect(string path)
     {
         Path = path;
     }
 
-    public Path Path { get; private set; }
+    public string Path { get; private set; }
 
-    public abstract void Execute();
+    public abstract ExecutionResult Execute(Connection connection);
 }

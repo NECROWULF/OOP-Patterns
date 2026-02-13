@@ -2,16 +2,16 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileCopyDirectory;
 
 public class FileCopyBuilder
 {
-    private Path? _sourcePath = null;
-    private Path? _destinationPath = null;
+    private string? _sourcePath = null;
+    private string? _destinationPath = null;
 
-    public FileCopyBuilder WithSourcePath(Path path)
+    public FileCopyBuilder WithSourcePath(string path)
     {
         _sourcePath = path;
         return this;
     }
 
-    public FileCopyBuilder WithDestinationPath(Path path)
+    public FileCopyBuilder WithDestinationPath(string path)
     {
         _destinationPath = path;
         return this;

@@ -1,27 +1,33 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
-using Directory = Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.Directory;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileCopyDirectory;
 
-public record FileCopy(Path SourcePath, Path DestinationPath) : ICommand
+public record FileCopy(string SourcePath, string DestinationPath) : ICommand
 {
-    public void Execute()
+    public ExecutionResult Execute(Connection connection)
     {
-        IFileSystemComponent? source = SourcePath.GetFileSystemComponent();
-        IFileSystemComponent? destination = DestinationPath.GetFileSystemComponent();
-        if (source is null || destination is null)
+        if (connection.IsDisconnected())
         {
-            Console.WriteLine("Source and Destination paths must be specified");
-            return;
+            return new ExecutionResult.Failure("The connection is disconnected");
         }
 
-        if (destination is Directory directory)
+        string? soursePath = connection.GetAbsoluteFilePath(SourcePath);
+        string? destinationPath = connection.GetAbsoluteFilePath(DestinationPath, false);
+
+        if (soursePath == null || destinationPath == null)
         {
-            source.Copy(directory);
+            return new ExecutionResult.Failure("invalid paths");
         }
-        else
+
+        if (connection.FileCopier == null)
         {
-            Console.WriteLine("Destination paths must be directory");
+            return new ExecutionResult.Failure("Resolver not found");
         }
+
+        bool result = connection.FileCopier.CopyFile(soursePath, destinationPath);
+
+        return result ?
+            new ExecutionResult.Success() :
+            new ExecutionResult.Failure("unexpected error");
     }
 }

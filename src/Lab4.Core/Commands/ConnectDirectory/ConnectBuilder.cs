@@ -4,11 +4,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 
 public class ConnectBuilder
 {
-    public Path? Path { get; private set; }
+    public string? Path { get; private set; }
 
     public ConnectMode Mode { get; private set; } = ConnectMode.Local;
 
-    public ConnectBuilder WithPath(Path path)
+    public ConnectBuilder WithPath(string path)
     {
         Path = path;
         return this;

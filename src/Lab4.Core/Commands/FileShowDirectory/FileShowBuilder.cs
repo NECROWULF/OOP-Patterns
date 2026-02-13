@@ -4,10 +4,10 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
 public class FileShowBuilder
 {
-    private Path? _path = null;
+    private string? _path = null;
     private FileShowMode? _mode = null;
 
-    public FileShowBuilder WithPath(Path path)
+    public FileShowBuilder WithPath(string path)
     {
         _path = path;
         return this;

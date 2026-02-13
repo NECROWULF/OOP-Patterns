@@ -16,7 +16,7 @@ public class FileShowModeHandler : FileShowFlagHandler
             return new FlagParsingResult.Failure("Flag value is missing");
         }
 
-        if (Enum.TryParse<FileShowMode>(iterator.Current, true, out FileShowMode mode))
+        if (Enum.TryParse(iterator.Current, true, out FileShowMode mode))
         {
             builder.WithMode(mode);
             return new FlagParsingResult.Success();

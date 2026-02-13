@@ -1,19 +1,30 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
-public record ConsoleFileShow(Path Path) : FileShow(Path)
+public record ConsoleFileShow(string Path) : FileShow(Path)
 {
-    public override void Execute()
+    public override ExecutionResult Execute(Connection connection)
     {
-        IFileSystemComponent? file = Path.GetFileSystemComponent();
-        if (file is null)
+        if (connection.IsDisconnected())
         {
-            Console.WriteLine("invalid path");
+            return new ExecutionResult.Failure("connection is disconnected");
         }
-        else
+
+        string? path = connection.GetAbsoluteFilePath(Path);
+        if (path == null)
         {
-            // TODO
+            return new ExecutionResult.Failure("file not found");
         }
+
+        if (connection.FileShower == null)
+        {
+            return new ExecutionResult.Failure("resolver not found");
+        }
+
+        bool result = connection.FileShower.ShowFile(path, Console.Out);
+        return result ?
+            new ExecutionResult.Success() :
+            new ExecutionResult.Failure("unexpected error");
     }
 }

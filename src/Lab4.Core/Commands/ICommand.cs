@@ -1,6 +1,8 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands;
 
 public interface ICommand
 {
-    void Execute();
+    ExecutionResult Execute(Connection connection);
 }

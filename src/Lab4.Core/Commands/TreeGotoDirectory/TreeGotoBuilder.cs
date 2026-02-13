@@ -2,9 +2,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.TreeGotoDirectory;
 
 public class TreeGotoBuilder
 {
-    private Path? _path = null;
+    private string? _path = null;
 
-    public TreeGotoBuilder WithPath(Path path)
+    public TreeGotoBuilder WithPath(string path)
     {
         _path = path;
         return this;

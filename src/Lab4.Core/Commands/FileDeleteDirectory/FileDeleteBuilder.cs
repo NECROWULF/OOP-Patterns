@@ -2,9 +2,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileDeleteDirectory;
 
 public class FileDeleteBuilder
 {
-    private Path? _path = null;
+    private string? _path = null;
 
-    public FileDeleteBuilder WithPath(Path path)
+    public FileDeleteBuilder WithPath(string path)
     {
         _path = path;
         return this;

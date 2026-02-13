@@ -1,4 +1,4 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileRenameDirectory;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileRenameDirectory;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.FileRenameHandlers;
 

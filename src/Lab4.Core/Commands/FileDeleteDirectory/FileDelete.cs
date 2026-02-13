@@ -1,19 +1,31 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileDeleteDirectory;
 
-public record FileDelete(Path Path) : ICommand
+public record FileDelete(string Path) : ICommand
 {
-    public void Execute()
+    public ExecutionResult Execute(Connection connection)
     {
-        IFileSystemComponent? file = Path.GetFileSystemComponent();
-        if (file == null)
+        if (connection.IsDisconnected())
         {
-            Console.WriteLine("The path is invalid.");
+            return new ExecutionResult.Failure("The connection is disconnected");
         }
-        else
+
+        string? path = connection.GetAbsoluteFilePath(Path);
+        if (path == null)
         {
-            file.Delete();
+            return new ExecutionResult.Failure("path not found");
         }
+
+        if (connection.FileDeleter == null)
+        {
+            return new ExecutionResult.Failure("resolver not found");
+        }
+
+        bool result = connection.FileDeleter.DeleteFile(path);
+
+        return result ?
+            new ExecutionResult.Success() :
+            new ExecutionResult.Failure("unexpected error");
     }
 }

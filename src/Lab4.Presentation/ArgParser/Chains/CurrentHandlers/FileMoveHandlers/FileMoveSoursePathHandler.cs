@@ -1,5 +1,4 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileMoveDirectory;
-using Path = Itmo.ObjectOrientedProgramming.Lab4.Core.Path;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileMoveDirectory;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.FileMoveHandlers;
 
@@ -7,7 +6,7 @@ public class FileMoveSoursePathHandler : FileMoveArgsHandler
 {
     public override ChainResolveResult Apply(IEnumerator<string> iterator, FileMoveBuilder builder)
     {
-        builder.WithSourcePath(new Path(iterator.Current));
+        builder.WithSourcePath(iterator.Current);
         return base.Apply(iterator, builder);
     }
 }

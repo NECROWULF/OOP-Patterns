@@ -1,26 +1,30 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileRenameDirectory;
 
-public record FileRename(Path Path, Filename Filename) : ICommand
+public record FileRename(string Path, string Filename) : ICommand
 {
-    public void Execute()
+    public ExecutionResult Execute(Connection connection)
     {
-        IFileSystemComponent? file = Path.GetFileSystemComponent();
-        if (file is null)
+        if (connection.IsDisconnected())
         {
-            Console.WriteLine("invalid file path");
+            return new ExecutionResult.Failure("connection is disconnected");
         }
-        else
-        {
-            Filename newFilename = Filename;
-            while (file.Location.FileSystemComponents
-                   .All(fileSystemComponent => fileSystemComponent.Name != newFilename))
-            {
-                newFilename = newFilename.CreateNextName();
-            }
 
-            file.Name = newFilename;
+        string? path = connection.GetAbsoluteFilePath(Path);
+        if (path == null)
+        {
+            return new ExecutionResult.Failure("file not found");
         }
+
+        if (connection.FileRenamer == null)
+        {
+            return new ExecutionResult.Failure("resolver not found");
+        }
+
+        bool result = connection.FileRenamer.RenameFile(path, Filename);
+        return result ?
+            new ExecutionResult.Success() :
+            new ExecutionResult.Failure("unexpected error");
     }
 }

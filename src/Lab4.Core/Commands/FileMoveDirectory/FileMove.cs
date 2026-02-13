@@ -1,27 +1,31 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem;
-using Directory = Itmo.ObjectOrientedProgramming.Lab4.Core.MyFileSystem.Directory;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileMoveDirectory;
 
-public record FileMove(Path SourcePath, Path DestinationPath) : ICommand
+public record FileMove(string SourcePath, string DestinationPath) : ICommand
 {
-    public void Execute()
+    public ExecutionResult Execute(Connection connection)
     {
-        IFileSystemComponent? source = SourcePath.GetFileSystemComponent();
-        IFileSystemComponent? destination = DestinationPath.GetFileSystemComponent();
-        if (source is null || destination is null)
+        if (connection.IsDisconnected())
         {
-            Console.WriteLine("invalid Source or Destination paths");
-            return;
+            return new ExecutionResult.Failure("connection is disconnected");
         }
 
-        if (destination is Directory directory)
+        string? sourcePath = connection.GetAbsoluteFilePath(SourcePath);
+        string? destinationPath = connection.GetAbsoluteFilePath(DestinationPath);
+        if (sourcePath == null || destinationPath == null)
         {
-            source.Move(directory);
+            return new ExecutionResult.Failure("paths not found");
         }
-        else
+
+        if (connection.FileMover == null)
         {
-            Console.WriteLine("Destination must be directory");
+            return new ExecutionResult.Failure("Resolver not found");
         }
+
+        bool result = connection.FileMover.MoveFile(sourcePath, destinationPath);
+        return result ?
+            new ExecutionResult.Success() :
+            new ExecutionResult.Failure("unexpected error");
     }
 }

@@ -1,13 +1,17 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 
 public record LocalConnect : Connect
 {
-    public LocalConnect(Path path) : base(path)
+    public LocalConnect(string path) : base(path)
     {
     }
 
-    public override void Execute()
+    public override ExecutionResult Execute(Connection connection)
     {
-        throw new NotImplementedException();
+        return connection.LocalConnect(Path)
+            ? new ExecutionResult.Success()
+            : new ExecutionResult.Failure("directory not found");
     }
 }
