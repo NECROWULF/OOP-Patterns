@@ -21,7 +21,7 @@ public class SessionController : ControllerBase
     public ActionResult<SessionDto> SessionCreate(long accountNumber, int pin)
     {
         var request = new CreateSession.Request(accountNumber, pin);
-        var response = _sessionServise.CreateSession(request);
+        CreateSession.Response response = _sessionServise.CreateSession(request);
 
         return response switch {
             CreateSession.Response.Success success => Ok(success.Session),
@@ -34,7 +34,7 @@ public class SessionController : ControllerBase
     public ActionResult<SessionDto> AdminSessionCreate(string password)
     {
         var request = new CreateAdminSession.Request(password);
-        var response = _sessionServise.CreateAdminSession(request);
+        CreateAdminSession.Response response = _sessionServise.CreateAdminSession(request);
 
         return response switch {
             CreateAdminSession.Response.Failure failure => BadRequest(failure.Message),
