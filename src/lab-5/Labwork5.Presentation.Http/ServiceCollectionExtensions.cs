@@ -1,4 +1,4 @@
-﻿namespace Labwork5.Presentation.Http;
+namespace Labwork5.Presentation.Http;
 
 public static class ServiceCollectionExtensions
 {

@@ -23,7 +23,8 @@ public class SessionController : ControllerBase
         var request = new CreateSession.Request(accountNumber, pin);
         CreateSession.Response response = _sessionServise.CreateSession(request);
 
-        return response switch {
+        return response switch
+        {
             CreateSession.Response.Success success => Ok(success.Session),
             CreateSession.Response.Failure failure => BadRequest(failure.Message),
             _ => throw new UnreachableException(),
@@ -36,7 +37,8 @@ public class SessionController : ControllerBase
         var request = new CreateAdminSession.Request(password);
         CreateAdminSession.Response response = _sessionServise.CreateAdminSession(request);
 
-        return response switch {
+        return response switch
+        {
             CreateAdminSession.Response.Failure failure => BadRequest(failure.Message),
             CreateAdminSession.Response.Success success => Ok(success.Session),
             _ => throw new UnreachableException(),
