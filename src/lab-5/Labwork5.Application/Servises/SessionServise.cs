@@ -1,9 +1,9 @@
-using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Operations;
 using Lab5.Domain.Accounts;
 using Lab5.Domain.Sessions;
 using Labwork.Application.Mapping;
 using Labwork5.Application.Abstractions.Persistance;
+using Labwork5.Application.Contracrs.Sessions;
 using Labwork5.Application.Contracrs.Sessions.Operations;
 using AccountQuery = Labwork5.Application.Abstractions.Persistance.Queries.AccountQuery;
 

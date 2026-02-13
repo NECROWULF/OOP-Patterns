@@ -1,7 +1,7 @@
-using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions;
 using Labwork.Application.Servises;
 using Labwork5.Application.Contracrs.Accounts;
 using Labwork5.Application.Contracrs.Operations;
+using Labwork5.Application.Contracrs.Sessions;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Labwork.Application;

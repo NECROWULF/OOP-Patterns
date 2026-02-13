@@ -1,6 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Models;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Operations;
+using Labwork5.Application.Contracrs.Sessions;
 using Labwork5.Application.Contracrs.Sessions.Operations;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;

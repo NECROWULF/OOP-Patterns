@@ -14,7 +14,7 @@
     <Project Path="src\Lab4.Presentation\Lab4.Presentation.csproj" />
   </Folder>
   <Folder Name="/src/lab-5/">
-    <Project Path="src\Lab5\Lab5.csproj" />
+    <Project Path="src/lab-5/Lab5/Lab5.csproj" />
   </Folder>
   <Folder Name="/src/lab-5/Application/">
     <Project Path="src/lab-5/Labwork5.Application.Abstractions/Labwork5.Application.Abstractions.csproj" />

@@ -8,7 +8,7 @@ namespace Labwork5.Infrastructure.Persistence;
 
 public static class ServiseCollectionExtentions
 {
-    public static IServiceCollection AddInfraStructurePersistence(this IServiceCollection collection)
+    public static IServiceCollection AddInfrastructurePersistence(this IServiceCollection collection)
     {
         collection.AddScoped<IPersistenceContext, PersistenceContext>();
 

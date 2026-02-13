@@ -1,7 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Operations;
 using Labwork5.Application.Contracrs.Sessions.Operations;
 
-namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions;
+namespace Labwork5.Application.Contracrs.Sessions;
 
 public interface ISessionServise
 {
