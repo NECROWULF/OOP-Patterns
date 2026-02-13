@@ -1,5 +1,5 @@
-using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Models;
 using Lab5.Domain.Sessions;
+using Labwork5.Application.Contracrs.Sessions.Models;
 
 namespace Labwork.Application.Mapping;
 

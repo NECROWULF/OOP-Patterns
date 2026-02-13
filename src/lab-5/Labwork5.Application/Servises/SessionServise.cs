@@ -1,4 +1,3 @@
-using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Operations;
 using Lab5.Domain.Accounts;
 using Lab5.Domain.Sessions;
 using Labwork.Application.Mapping;
