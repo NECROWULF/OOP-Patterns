@@ -4,7 +4,7 @@ namespace Labwork5.Application.Contracrs.Accounts.Operations;
 
 public static class ShowBalance
 {
-    public readonly record struct Request(Guid SessionId, long AccountNumber, decimal Amount);
+    public readonly record struct Request(Guid SessionId, long AccountNumber);
 
     public abstract record Response
     {

@@ -1,6 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Models;
 
-namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Operations;
+namespace Labwork5.Application.Contracrs.Sessions.Operations;
 
 public static class CreateSession
 {
