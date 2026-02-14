@@ -18,7 +18,10 @@ public class Test
     [Fact]
     public void ParserConnect()
     {
+        // arrange and act
         ICommand result = Parser.Parse("connect path -m local");
+
+        // assert
         Assert.Equal(
             new LocalConnect("path"),
             result);
@@ -27,7 +30,10 @@ public class Test
     [Fact]
     public void ParserDisconnect()
     {
+        // arrange and act
         ICommand result = Parser.Parse("disconnect");
+
+        // assert
         Assert.Equal(new Disconnect(), result);
     }
 
@@ -41,14 +47,20 @@ public class Test
     [Fact]
     public void ParserTreeList()
     {
+        // arrange and act
         ICommand result = Parser.Parse("tree list -d 3");
+
+        // assert
         Assert.Equal(new TreeList(new TreeListDepth(3)), result);
     }
 
     [Fact]
     public void ParserFileShow()
     {
+        // arrange and act
         ICommand result = Parser.Parse("file show path -m console");
+
+        // assert
         Assert.Equal(new ConsoleFileShow("path"), result);
     }
 
@@ -62,21 +74,30 @@ public class Test
     [Fact]
     public void ParserFileCopy()
     {
+        // arrange and act
         ICommand result = Parser.Parse("file copy SourcePath DestinationPath");
+
+        // assert
         Assert.Equal(new FileCopy("SourcePath", "DestinationPath"), result);
     }
 
     [Fact]
     public void ParserFileDelete()
     {
+        // arrange and act
         ICommand result = Parser.Parse("file delete path");
+
+        // assert
         Assert.Equal(new FileDelete("path"), result);
     }
 
     [Fact]
     public void ParserFileRename()
     {
+        // arrange and act
         ICommand result = Parser.Parse("file rename path name");
+
+        // assert
         Assert.Equal(new FileRename("path", "name"), result);
     }
 }
