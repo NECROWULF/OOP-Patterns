@@ -1,24 +1,30 @@
 using Itmo.ObjectOrientedProgramming.Lab1.RouteDir.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Transport;
+using System.Diagnostics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteDir;
 
-public class Way : IWay
+public sealed class Way : IWay
 {
     public Way(Distance distance)
     {
         Distance = distance;
     }
 
-    public Distance Distance { get; protected set; }
+    public Distance Distance { get; private set; }
 
-    public virtual RouteResult Resolve(Train train)
+    public RouteResult Resolve(Train train)
     {
-        if (train.ResolveWay(this) is TrainResult.Success)
+        if (train.ResolveWay(this) is TrainResult.Success success)
         {
-            return new RouteResult.Success(new Time(new TimeSpan(0)));
+            return new RouteResult.Success(success.SpentTime);
         }
 
-        return new RouteResult.Success(new Time(new TimeSpan(0))); // TODO
+        if (train.ResolveWay(this) is IFailure failure)
+        {
+            return new RouteResult.Failure(failure);
+        }
+
+        throw new UnreachableException();
     }
 }
