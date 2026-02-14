@@ -21,7 +21,8 @@ public class TreeGotoHandler : Handler
 
         var builder = new TreeGotoBuilder();
 
-        var handler = new TreeGotoPathHandler();
+        ITreeGotoArgsHandler handler = new TreeGotoPathHandler()
+            .AddNext(new TreeGotoTerminationHandler());
 
         return handler.Apply(iterator, builder);
     }

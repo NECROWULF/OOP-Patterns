@@ -22,7 +22,8 @@ public class FileRenameHandler : Handler
         var builder = new FileRenameBuilder();
 
         IFileRenameArgsHandler handler = new FileRenamePathHandler()
-            .AddNext(new FileRenameNameHandler());
+            .AddNext(new FileRenameNameHandler())
+            .AddNext(new FileRenameTerminationHandler());
 
         return handler.Apply(iterator, builder);
     }

@@ -22,7 +22,8 @@ public class FileCopyHandler : Handler
         var builder = new FileCopyBuilder();
 
         IFileCopyArgsHandler handler = new FileCopySoursePathHandler()
-            .AddNext(new FileCopyDestinationPathHandler());
+            .AddNext(new FileCopyDestinationPathHandler())
+            .AddNext(new FileCopyTerminationHandler());
 
         return handler.Apply(iterator, builder);
     }

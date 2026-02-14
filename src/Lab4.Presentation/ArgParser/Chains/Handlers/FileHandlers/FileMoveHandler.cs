@@ -22,7 +22,8 @@ public class FileMoveHandler : Handler
         var builder = new FileMoveBuilder();
 
         IFileMoveArgsHandler handler = new FileMoveSoursePathHandler()
-            .AddNext(new FileMoveDestinationPathHandler());
+            .AddNext(new FileMoveDestinationPathHandler())
+            .AddNext(new FileMoveTerminationHandler());
 
         return handler.Apply(iterator, builder);
     }

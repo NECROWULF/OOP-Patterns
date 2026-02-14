@@ -21,7 +21,8 @@ public class FileDeleteHandler : Handler
 
         var builder = new FileDeleteBuilder();
 
-        var handler = new FileDeletePathHandler();
+        IFileDeleteArgsHandler handler = new FileDeletePathHandler()
+            .AddNext(new FileDeleteTerminationHandler());
 
         return handler.Apply(iterator, builder);
     }
