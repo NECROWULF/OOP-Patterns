@@ -5,6 +5,7 @@ using Labwork.Application.Mapping;
 using Labwork5.Application.Abstractions.Persistance;
 using Labwork5.Application.Contracrs.Accounts;
 using Labwork5.Application.Contracrs.Accounts.Operations;
+using System.Diagnostics;
 using AccountQuery = Labwork5.Application.Abstractions.Persistance.Queries.AccountQuery;
 using SessionQuery = Labwork5.Application.Abstractions.Persistance.Queries.SessionQuery;
 
@@ -75,14 +76,19 @@ public class AccountServise : IAccountServise
             return new WithdrawMoney.Response.Failure("Session not found");
         }
 
-        if (session.CanIteractWithAccount(account.Number))
+        if (session.CanIteractWithAccount(account.Number) is false)
         {
-            return new WithdrawMoney.Response.Failure("Session cannot iteract with account");
+            return new WithdrawMoney.Response.Failure("Session cannot interact with account");
         }
 
-        account.WithdrawMoney(new Money(request.Amount));
+        WithdrawMoneyResult result = account.WithdrawMoney(new Money(request.Amount));
 
-        return new WithdrawMoney.Response.Success();
+        return result switch
+        {
+            WithdrawMoneyResult.LackOfMoney lackOfMoney => new WithdrawMoney.Response.Failure("lack of money"),
+            WithdrawMoneyResult.Success success => new WithdrawMoney.Response.Success(),
+            _ => throw new UnreachableException(),
+        };
     }
 
     public DepositeMoney.Response DepositeMoney(DepositeMoney.Request request)
