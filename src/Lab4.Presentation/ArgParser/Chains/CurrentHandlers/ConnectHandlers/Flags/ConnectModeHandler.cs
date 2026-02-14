@@ -1,4 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory.ConnectFactories;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory.ConnectFactories.ConnectFactoryCreations;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.ConnectHandlers.Flags;
 
@@ -16,9 +18,12 @@ public class ConnectModeHandler : ConnectFlagHandler
             return new FlagParsingResult.Failure("Flag value is missing");
         }
 
-        if (Enum.TryParse(iterator.Current, true, out ConnectMode mode))
+        var handler = new LocalConnectFactoryCreationHandler();
+
+        IConnectFactory? factory = handler.Apply(iterator.Current);
+        if (factory is not null)
         {
-            builder.WithMode(mode);
+            builder.WithMode(factory);
             return new FlagParsingResult.Success();
         }
 

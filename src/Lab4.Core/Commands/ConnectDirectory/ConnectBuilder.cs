@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory.ConnectFactories;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 
@@ -6,7 +6,7 @@ public class ConnectBuilder
 {
     public string? Path { get; private set; }
 
-    public ConnectMode Mode { get; private set; } = ConnectMode.Local;
+    public IConnectFactory ConnectFactory { get; private set; } = new LocalConnectFactory();
 
     public ConnectBuilder WithPath(string path)
     {
@@ -14,9 +14,9 @@ public class ConnectBuilder
         return this;
     }
 
-    public ConnectBuilder WithMode(ConnectMode mode)
+    public ConnectBuilder WithMode(IConnectFactory factory)
     {
-        Mode = mode;
+        ConnectFactory = factory;
         return this;
     }
 
@@ -24,11 +24,7 @@ public class ConnectBuilder
     {
         if (Path != null)
         {
-            return Mode switch
-            {
-                ConnectMode.Local => new CommandBuildResult.Success(new LocalConnect(Path)),
-                _ => throw new UnreachableException(),
-            };
+            return new CommandBuildResult.Success(ConnectFactory.CreateConnect(Path));
         }
 
         return new CommandBuildResult.Failure("invalid path");

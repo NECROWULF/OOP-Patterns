@@ -1,11 +1,11 @@
-using System.Diagnostics;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory.FileShowFactories;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
 public class FileShowBuilder
 {
     private string? _path = null;
-    private FileShowMode? _mode = null;
+    private IFileShowFactory? _factory = null;
 
     public FileShowBuilder WithPath(string path)
     {
@@ -13,24 +13,19 @@ public class FileShowBuilder
         return this;
     }
 
-    public FileShowBuilder WithMode(FileShowMode mode)
+    public FileShowBuilder WithMode(IFileShowFactory factory)
     {
-        _mode = mode;
+        _factory = factory;
         return this;
     }
 
     public CommandBuildResult Build()
     {
-        if (_path is null || _mode is null)
+        if (_path is null || _factory is null)
         {
-            return new CommandBuildResult.Failure("some arguments are missing");
+            return new CommandBuildResult.Failure("some arguments are invalid");
         }
 
-        FileShow command = _mode switch
-        {
-            FileShowMode.Console => new ConsoleFileShow(_path),
-            _ => throw new UnreachableException(),
-        };
-        return new CommandBuildResult.Success(command);
+        return new CommandBuildResult.Success(_factory.CreateFileShow(_path));
     }
 }

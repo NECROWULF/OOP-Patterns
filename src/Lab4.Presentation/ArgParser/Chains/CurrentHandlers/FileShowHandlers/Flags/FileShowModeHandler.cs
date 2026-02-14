@@ -1,4 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory.FileShowFactories;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory.FileShowFactories.FileShowFactoryCreations;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.FileShowHandlers.Flags;
 
@@ -16,9 +18,11 @@ public class FileShowModeHandler : FileShowFlagHandler
             return new FlagParsingResult.Failure("Flag value is missing");
         }
 
-        if (Enum.TryParse(iterator.Current, true, out FileShowMode mode))
+        var handler = new ConsoleFileShowFactoryCreationHandler();
+        IFileShowFactory? factory = handler.Apply(iterator.Current);
+        if (factory is not null)
         {
-            builder.WithMode(mode);
+            builder.WithMode(factory);
             return new FlagParsingResult.Success();
         }
 
