@@ -17,12 +17,12 @@ public record FileDelete(string Path) : ICommand
             return new ExecutionResult.Failure("path not found");
         }
 
-        if (connection.FileDeleter == null)
+        if (connection.ConnectionState?.FileDeleter == null)
         {
             return new ExecutionResult.Failure("resolver not found");
         }
 
-        bool result = connection.FileDeleter.DeleteFile(path);
+        bool result = connection.ConnectionState.FileDeleter.DeleteFile(path);
 
         return result ?
             new ExecutionResult.Success() :

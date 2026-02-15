@@ -11,20 +11,27 @@ public record FileCopy(string SourcePath, string DestinationPath) : ICommand
             return new ExecutionResult.Failure("The connection is disconnected");
         }
 
+        string destinationName = Path.GetFileName(DestinationPath);
+
         string? soursePath = connection.GetAbsoluteFilePath(SourcePath);
         string? destinationPath = connection.GetAbsoluteFilePath(DestinationPath, false);
 
-        if (soursePath == null || destinationPath == null)
+        if (soursePath == null)
         {
-            return new ExecutionResult.Failure("invalid paths");
+            return new ExecutionResult.Failure("invalid source path");
         }
 
-        if (connection.FileCopier == null)
+        if (destinationPath == null)
+        {
+            return new ExecutionResult.Failure("invalid destination path");
+        }
+
+        if (connection.ConnectionState?.FileCopier == null)
         {
             return new ExecutionResult.Failure("Resolver not found");
         }
 
-        bool result = connection.FileCopier.CopyFile(soursePath, destinationPath);
+        bool result = connection.ConnectionState.FileCopier.CopyFile(soursePath, destinationPath);
 
         return result ?
             new ExecutionResult.Success() :

@@ -18,12 +18,12 @@ public record FileMove(string SourcePath, string DestinationPath) : ICommand
             return new ExecutionResult.Failure("paths not found");
         }
 
-        if (connection.FileMover == null)
+        if (connection.ConnectionState?.FileMover == null)
         {
             return new ExecutionResult.Failure("Resolver not found");
         }
 
-        bool result = connection.FileMover.MoveFile(sourcePath, destinationPath);
+        bool result = connection.ConnectionState.FileMover.MoveFile(sourcePath, destinationPath);
         return result ?
             new ExecutionResult.Success() :
             new ExecutionResult.Failure("unexpected error");

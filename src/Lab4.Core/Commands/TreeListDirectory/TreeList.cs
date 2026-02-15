@@ -17,8 +17,8 @@ public record TreeList(TreeListDepth Depth) : ICommand
             .WithDepth(Depth.Value)
             .Build();
         string path = Path.Combine(
-            connection.ConnectionPath ?? throw new UnreachableException(),
-            connection.CurrentPath ?? throw new UnreachableException());
+            connection.ConnectionState?.ConnectionPath ?? throw new UnreachableException(),
+            connection.ConnectionState.CurrentPath ?? throw new UnreachableException());
         visitor.Visit(new DirectoryFileSystemComponent(path));
         return new ExecutionResult.Success();
     }

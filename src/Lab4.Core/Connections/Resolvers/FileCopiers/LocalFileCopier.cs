@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileCopiers;
 
 public class LocalFileCopier : IFileCopier
@@ -6,6 +8,13 @@ public class LocalFileCopier : IFileCopier
     {
         if (File.Exists(sourcePath))
         {
+            while (File.Exists(destinationPath))
+            {
+                destinationPath = Path.Combine(
+                    Path.GetDirectoryName(destinationPath) ?? throw new UnreachableException(),
+                    "copy_" + Path.GetFileName(destinationPath));
+            }
+
             File.Copy(sourcePath, destinationPath, false);
         }
         else

@@ -17,12 +17,12 @@ public record ConsoleFileShow(string Path) : FileShow(Path)
             return new ExecutionResult.Failure("file not found");
         }
 
-        if (connection.FileShower == null)
+        if (connection.ConnectionState?.FileShower == null)
         {
             return new ExecutionResult.Failure("resolver not found");
         }
 
-        bool result = connection.FileShower.ShowFile(path, Console.Out);
+        bool result = connection.ConnectionState.FileShower.ShowFile(path, Console.Out);
         return result ?
             new ExecutionResult.Success() :
             new ExecutionResult.Failure("unexpected error");

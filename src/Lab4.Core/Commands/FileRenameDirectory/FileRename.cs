@@ -17,12 +17,12 @@ public record FileRename(string Path, string Filename) : ICommand
             return new ExecutionResult.Failure("file not found");
         }
 
-        if (connection.FileRenamer == null)
+        if (connection.ConnectionState?.FileRenamer == null)
         {
             return new ExecutionResult.Failure("resolver not found");
         }
 
-        bool result = connection.FileRenamer.RenameFile(path, Filename);
+        bool result = connection.ConnectionState.FileRenamer.RenameFile(path, Filename);
         return result ?
             new ExecutionResult.Success() :
             new ExecutionResult.Failure("unexpected error");

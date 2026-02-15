@@ -12,7 +12,7 @@ public record TreeGoto(string Path) : ICommand
             return new ExecutionResult.Failure("connection is disconnected");
         }
 
-        string oldPath = connection.CurrentPath ?? throw new UnreachableException();
+        string oldPath = connection.ConnectionState?.CurrentPath ?? throw new UnreachableException();
 
         string? path = connection.GetAbsoluteDirectoryPath(Path);
         if (path == null)
@@ -20,14 +20,14 @@ public record TreeGoto(string Path) : ICommand
             return new ExecutionResult.Failure("file not found");
         }
 
-        connection.CurrentPath = path;
+        connection.ConnectionState.CurrentPath = path;
 
         if (System.IO.Path.GetRelativePath(
-                connection.ConnectionPath ?? throw new UnreachableException(),
+                connection.ConnectionState.ConnectionPath ?? throw new UnreachableException(),
                 path)
             .StartsWith(".."))
         {
-            connection.CurrentPath = oldPath;
+            connection.ConnectionState.CurrentPath = oldPath;
             return new ExecutionResult.Failure("new path is not a subcategory of connection directory");
         }
 
