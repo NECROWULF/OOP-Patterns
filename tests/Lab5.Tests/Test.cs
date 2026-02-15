@@ -15,6 +15,7 @@ public class Test
     [Fact]
     public void DepositeMoneyTest()
     {
+        // arrange
         IAccountRepository accountRepository = Substitute.For<IAccountRepository>();
         ISessionRepository sessionRepository = Substitute.For<ISessionRepository>();
         IOperationRepository operationRepository = Substitute.For<IOperationRepository>();
@@ -32,8 +33,10 @@ public class Test
             .Query(Arg.Any<AccountQuery>())
             .Returns([account]);
 
+        // act
         accountService.DepositeMoney(new DepositeMoney.Request(account.Number.Number, 100));
 
+        // assert
         accountRepository.Received().Query(Arg.Any<AccountQuery>());
         Assert.Equal(100, account.Balance.Amount);
     }
@@ -41,6 +44,7 @@ public class Test
     [Fact]
     public void WithDrawMuchMoneyTest()
     {
+        // arrange
         IAccountRepository accountRepository = Substitute.For<IAccountRepository>();
         ISessionRepository sessionRepository = Substitute.For<ISessionRepository>();
         IOperationRepository operationRepository = Substitute.For<IOperationRepository>();
@@ -62,6 +66,7 @@ public class Test
             .Query(Arg.Any<AccountQuery>())
             .Returns([account]);
 
+        // act
         accountService.DepositeMoney(new DepositeMoney.Request(
             account.Number.Number,
             50));
@@ -70,6 +75,7 @@ public class Test
             account.Number.Number,
             100));
 
+        // assert
         accountRepository.Received().Query(Arg.Any<AccountQuery>());
         Assert.Equal(50, account.Balance.Amount);
     }
@@ -77,6 +83,7 @@ public class Test
     [Fact]
     public void WithDrawLittleMoneyTest()
     {
+        // arrange
         IAccountRepository accountRepository = Substitute.For<IAccountRepository>();
         ISessionRepository sessionRepository = Substitute.For<ISessionRepository>();
         IOperationRepository operationRepository = Substitute.For<IOperationRepository>();
@@ -98,12 +105,14 @@ public class Test
             .Query(Arg.Any<AccountQuery>())
             .Returns([account]);
 
+        // act
         accountService.DepositeMoney(new DepositeMoney.Request(
             account.Number.Number,
             125));
 
         accountService.WithdrawMoney(new WithdrawMoney.Request(session.Id, account.Number.Number, 100));
 
+        // assert
         accountRepository.Received().Query(Arg.Any<AccountQuery>());
 
         Assert.Equal(25, account.Balance.Amount);
