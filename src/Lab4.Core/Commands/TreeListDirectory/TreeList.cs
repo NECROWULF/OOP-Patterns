@@ -12,6 +12,7 @@ public record TreeList(TreeListDepth Depth) : ICommand
         }
 
         connection.FileSystem?.Tree(Depth.Value);
+
         return new ExecutionResult.Success();
     }
 }

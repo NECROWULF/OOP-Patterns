@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileRen
 
 public class LocalFileRenamer : IFileRenamer
 {
-    public bool RenameFile(string path, string name)
+    public ResolveResult RenameFile(string path, string name)
     {
         if (File.Exists(path))
         {
@@ -18,14 +18,14 @@ public class LocalFileRenamer : IFileRenamer
             }
             else
             {
-                return false;
+                return new ResolveResult.Failure("unexpected error");
             }
         }
         else
         {
-            return false;
+            return new ResolveResult.Failure("File not found: " + path);
         }
 
-        return true;
+        return new ResolveResult.Success();
     }
 }

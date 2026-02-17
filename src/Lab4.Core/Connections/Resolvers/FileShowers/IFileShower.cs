@@ -2,5 +2,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileSho
 
 public interface IFileShower
 {
-    bool ShowFile(string path, TextWriter writer);
+    ResolveResult ShowFile(string path, TextWriter writer);
 }

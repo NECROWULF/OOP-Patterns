@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileCop
 
 public class LocalFileCopier : IFileCopier
 {
-    public bool CopyFile(string sourcePath, string destinationPath)
+    public ResolveResult CopyFile(string sourcePath, string destinationPath)
     {
         if (File.Exists(sourcePath))
         {
@@ -19,9 +19,9 @@ public class LocalFileCopier : IFileCopier
         }
         else
         {
-            return false;
+            return new ResolveResult.Failure("File not found: " + sourcePath);
         }
 
-        return true;
+        return new ResolveResult.Success();
     }
 }

@@ -2,5 +2,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileCop
 
 public interface IFileCopier
 {
-    bool CopyFile(string sourcePath, string destinationPath);
+    ResolveResult CopyFile(string sourcePath, string destinationPath);
 }

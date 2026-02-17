@@ -2,5 +2,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileMov
 
 public interface IFileMover
 {
-    bool MoveFile(string source, string destination);
+    ResolveResult MoveFile(string source, string destination);
 }

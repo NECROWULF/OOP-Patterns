@@ -2,5 +2,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileDel
 
 public interface IFileDeleter
 {
-    bool DeleteFile(string path);
+    ResolveResult DeleteFile(string path);
 }

@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.FileSystems.Visitors;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileCopiers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileDeleters;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileMovers;
@@ -67,53 +68,53 @@ public class LocalFileSystem : IFileSystem
 
     private readonly LocalFileShower _fileShower = new LocalFileShower();
 
-    public bool MoveFile(string source, string destination)
+    public ResolveResult MoveFile(string source, string destination)
     {
         string? absoluteSource = GetAbsoluteFilePath(source);
-        if (absoluteSource == null) return false;
+        if (absoluteSource == null) return new ResolveResult.Failure("file not found" + source);
         string? absoluteDestination = GetAbsoluteFilePath(destination);
-        if (absoluteDestination == null) return false;
+        if (absoluteDestination == null) return new ResolveResult.Failure("file not found" + destination);
         return _fileMover.MoveFile(absoluteSource, absoluteDestination);
     }
 
-    public bool CopyFile(string source, string destination)
+    public ResolveResult CopyFile(string source, string destination)
     {
         string? absoluteSource = GetAbsoluteFilePath(source);
-        if (absoluteSource == null) return false;
+        if (absoluteSource == null) return new ResolveResult.Failure("file not found");
         string? absoluteDestination = GetAbsoluteFilePath(destination);
-        if (absoluteDestination == null) return false;
+        if (absoluteDestination == null) return new ResolveResult.Failure("file not found");
         return _fileCopier.CopyFile(absoluteSource, absoluteDestination);
     }
 
-    public bool DeleteFile(string path)
+    public ResolveResult DeleteFile(string path)
     {
         string? absolutePath = GetAbsoluteFilePath(path);
-        if (absolutePath == null) return false;
+        if (absolutePath == null) return new ResolveResult.Failure("file not found");
         return _fileDeleter.DeleteFile(absolutePath);
     }
 
-    public bool ShowFile(string path, TextWriter writer)
+    public ResolveResult ShowFile(string path, TextWriter writer)
     {
         string? absolutePath = GetAbsoluteFilePath(path);
-        if (absolutePath == null) return false;
+        if (absolutePath == null) return new ResolveResult.Failure("file not found");
         return _fileShower.ShowFile(absolutePath, writer);
     }
 
-    public bool RenameFile(string path, string name)
+    public ResolveResult RenameFile(string path, string name)
     {
         string? absolutePath = GetAbsoluteFilePath(path);
-        if (absolutePath == null) return false;
+        if (absolutePath == null) return new ResolveResult.Failure("file not found");
         return _fileRenamer.RenameFile(absolutePath, name);
     }
 
-    public bool SetCurrentPath(string path)
+    public ResolveResult SetCurrentPath(string path)
     {
         string oldPath = CurrentPath;
 
         string? absolutePath = GetAbsoluteDirectoryPath(path);
         if (absolutePath == null)
         {
-            return false;
+            return new ResolveResult.Failure("file not found");
         }
 
         CurrentPath = path;
@@ -121,10 +122,10 @@ public class LocalFileSystem : IFileSystem
         if (Path.GetRelativePath(ConnectionPath, path).StartsWith(".."))
         {
             CurrentPath = oldPath;
-            return false;
+            return new ResolveResult.Failure("file not found");
         }
 
-        return true;
+        return new ResolveResult.Success();
     }
 
     public void Tree(int depth)

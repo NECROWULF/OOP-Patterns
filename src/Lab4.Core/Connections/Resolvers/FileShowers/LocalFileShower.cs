@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileSho
 
 public class LocalFileShower : IFileShower
 {
-    public bool ShowFile(string path, TextWriter writer)
+    public ResolveResult ShowFile(string path, TextWriter writer)
     {
         if (File.Exists(path))
         {
@@ -10,9 +10,9 @@ public class LocalFileShower : IFileShower
         }
         else
         {
-            return false;
+            return new ResolveResult.Failure("File not found");
         }
 
-        return true;
+        return new ResolveResult.Success();
     }
 }

@@ -2,5 +2,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileRen
 
 public interface IFileRenamer
 {
-    bool RenameFile(string path, string name);
+    ResolveResult RenameFile(string path, string name);
 }

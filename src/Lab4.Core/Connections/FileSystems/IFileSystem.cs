@@ -1,18 +1,20 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.FileSystems;
 
 public interface IFileSystem
 {
-    bool MoveFile(string source, string destination);
+    ResolveResult MoveFile(string source, string destination);
 
-    bool CopyFile(string source, string destination);
+    ResolveResult CopyFile(string source, string destination);
 
-    bool DeleteFile(string path);
+    ResolveResult DeleteFile(string path);
 
-    bool ShowFile(string path, TextWriter writer);
+    ResolveResult ShowFile(string path, TextWriter writer);
 
-    bool RenameFile(string path, string name);
+    ResolveResult RenameFile(string path, string name);
 
-    bool SetCurrentPath(string path);
+    ResolveResult SetCurrentPath(string path);
 
     void Tree(int depth);
 }

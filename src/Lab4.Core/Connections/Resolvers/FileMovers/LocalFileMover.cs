@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileMov
 
 public class LocalFileMover : IFileMover
 {
-    public bool MoveFile(string source, string destination)
+    public ResolveResult MoveFile(string source, string destination)
     {
         if (File.Exists(source))
         {
@@ -19,9 +19,9 @@ public class LocalFileMover : IFileMover
         }
         else
         {
-            return false;
+            return new ResolveResult.Failure("File not found: " + source);
         }
 
-        return true;
+        return new ResolveResult.Success();
     }
 }

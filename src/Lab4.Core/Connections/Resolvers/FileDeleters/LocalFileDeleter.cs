@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers.FileDel
 
 public class LocalFileDeleter : IFileDeleter
 {
-    public bool DeleteFile(string path)
+    public ResolveResult DeleteFile(string path)
     {
         if (File.Exists(path))
         {
@@ -10,9 +10,9 @@ public class LocalFileDeleter : IFileDeleter
         }
         else
         {
-            return false;
+            return new ResolveResult.Failure("File not found: " + path);
         }
 
-        return true;
+        return new ResolveResult.Success();
     }
 }

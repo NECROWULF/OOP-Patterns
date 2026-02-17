@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.Resolvers;
 using System.Diagnostics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.TreeGotoDirectory;
@@ -12,9 +13,11 @@ public record TreeGoto(string Path) : ICommand
             return new ExecutionResult.Failure("connection is disconnected");
         }
 
-        bool result = connection.FileSystem?.SetCurrentPath(Path)
+        ResolveResult result = connection.FileSystem?.SetCurrentPath(Path)
             ?? throw new UnreachableException();
 
-        return new ExecutionResult.Success();
+        return result is ResolveResult.Failure failure ?
+            new ExecutionResult.Failure(failure.Message)
+            : new ExecutionResult.Success();
     }
 }
