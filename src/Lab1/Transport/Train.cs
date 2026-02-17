@@ -10,9 +10,9 @@ public class Train
 
     public Acceleration Acceleration { get; private set; }
 
-    public Massa Massa { get; private set; }
+    public Massa Massa { get; }
 
-    public Force MaxForce { get; private set; }
+    public Force MaxForce { get; }
 
     public Train(Massa massa, Force maxForce)
     {
