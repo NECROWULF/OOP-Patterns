@@ -7,6 +7,13 @@ public class FileMoveHandler : Handler
 {
     private const string ExpectedString = "move";
 
+    private readonly IFileMoveArgsHandler _handler;
+
+    public FileMoveHandler(IFileMoveArgsHandler handler)
+    {
+        _handler = handler;
+    }
+
     protected override bool CheckString(IEnumerator<string> iterator)
     {
         return iterator.Current == ExpectedString;
@@ -21,10 +28,6 @@ public class FileMoveHandler : Handler
 
         var builder = new FileMoveBuilder();
 
-        IFileMoveArgsHandler handler = new FileMoveSoursePathHandler()
-            .AddNext(new FileMoveDestinationPathHandler())
-            .AddNext(new FileMoveTerminationHandler());
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

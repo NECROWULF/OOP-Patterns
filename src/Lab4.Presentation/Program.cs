@@ -6,9 +6,11 @@ var connection = new Connection();
 
 string arguments = Console.ReadLine() ?? throw new InvalidOperationException();
 
+var parser = Parser.CreateBasicParser();
+
 while (arguments != "exit")
 {
-    ExecutionResult result = Parser.Parse(arguments).Execute(connection);
+    ExecutionResult result = parser.Parse(arguments).Execute(connection);
     if (result is ExecutionResult.Failure failure)
     {
         Console.WriteLine("Command failed");

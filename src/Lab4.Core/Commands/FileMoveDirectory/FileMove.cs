@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+using System.Diagnostics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileMoveDirectory;
 
@@ -11,19 +12,8 @@ public record FileMove(string SourcePath, string DestinationPath) : ICommand
             return new ExecutionResult.Failure("connection is disconnected");
         }
 
-        string? sourcePath = connection.GetAbsoluteFilePath(SourcePath);
-        string? destinationPath = connection.GetAbsoluteFilePath(DestinationPath);
-        if (sourcePath == null || destinationPath == null)
-        {
-            return new ExecutionResult.Failure("paths not found");
-        }
-
-        if (connection.ConnectionState?.FileMover == null)
-        {
-            return new ExecutionResult.Failure("Resolver not found");
-        }
-
-        bool result = connection.ConnectionState.FileMover.MoveFile(sourcePath, destinationPath);
+        bool result = connection.FileSystem?.MoveFile(SourcePath, DestinationPath)
+            ?? throw new UnreachableException();
         return result ?
             new ExecutionResult.Success() :
             new ExecutionResult.Failure("unexpected error");

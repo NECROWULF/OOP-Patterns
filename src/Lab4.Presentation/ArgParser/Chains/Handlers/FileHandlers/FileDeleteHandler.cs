@@ -7,6 +7,13 @@ public class FileDeleteHandler : Handler
 {
     private const string ExpectedString = "delete";
 
+    private readonly IFileDeleteArgsHandler _handler;
+
+    public FileDeleteHandler(IFileDeleteArgsHandler handler)
+    {
+        _handler = handler;
+    }
+
     protected override bool CheckString(IEnumerator<string> iterator)
     {
         return iterator.Current == ExpectedString;
@@ -21,9 +28,6 @@ public class FileDeleteHandler : Handler
 
         var builder = new FileDeleteBuilder();
 
-        IFileDeleteArgsHandler handler = new FileDeletePathHandler()
-            .AddNext(new FileDeleteTerminationHandler());
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

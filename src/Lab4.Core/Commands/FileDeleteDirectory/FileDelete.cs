@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+using System.Diagnostics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileDeleteDirectory;
 
@@ -11,18 +12,8 @@ public record FileDelete(string Path) : ICommand
             return new ExecutionResult.Failure("The connection is disconnected");
         }
 
-        string? path = connection.GetAbsoluteFilePath(Path);
-        if (path == null)
-        {
-            return new ExecutionResult.Failure("path not found");
-        }
-
-        if (connection.ConnectionState?.FileDeleter == null)
-        {
-            return new ExecutionResult.Failure("resolver not found");
-        }
-
-        bool result = connection.ConnectionState.FileDeleter.DeleteFile(path);
+        bool result = connection.FileSystem?.DeleteFile(Path) ??
+                      throw new UnreachableException();
 
         return result ?
             new ExecutionResult.Success() :

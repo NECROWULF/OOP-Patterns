@@ -1,11 +1,9 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory.FileShowFactories;
-
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
 public class FileShowBuilder
 {
     private string? _path = null;
-    private IFileShowFactory? _factory = null;
+    private TextWriter? _writer = null;
 
     public FileShowBuilder WithPath(string path)
     {
@@ -13,19 +11,19 @@ public class FileShowBuilder
         return this;
     }
 
-    public FileShowBuilder WithMode(IFileShowFactory factory)
+    public FileShowBuilder WithMode(TextWriter writer)
     {
-        _factory = factory;
+        _writer = writer;
         return this;
     }
 
     public CommandBuildResult Build()
     {
-        if (_path is null || _factory is null)
+        if (_path is null || _writer is null)
         {
             return new CommandBuildResult.Failure("some arguments are invalid");
         }
 
-        return new CommandBuildResult.Success(_factory.CreateFileShow(_path));
+        return new CommandBuildResult.Success(new FileShow(_path, _writer));
     }
 }

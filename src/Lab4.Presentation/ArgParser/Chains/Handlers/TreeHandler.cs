@@ -1,10 +1,15 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers.TreeHandlers;
-
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers;
 
 public class TreeHandler : Handler
 {
     private const string ExpectedString = "tree";
+
+    private readonly IHandler _handler;
+
+    public TreeHandler(IHandler handler)
+    {
+        _handler = handler;
+    }
 
     protected override bool CheckString(IEnumerator<string> iterator)
     {
@@ -18,8 +23,6 @@ public class TreeHandler : Handler
             return new ChainResolveResult.Failure("expected 2nd part of command");
         }
 
-        IHandler chain = new TreeGotoHandler()
-            .AddNext(new TreeListHandler());
-        return chain.Apply(iterator);
+        return _handler.Apply(iterator);
     }
 }

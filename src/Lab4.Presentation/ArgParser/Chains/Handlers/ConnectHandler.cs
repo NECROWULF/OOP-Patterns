@@ -1,12 +1,18 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.ConnectHandlers;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.ConnectHandlers.Flags;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers;
 
 public class ConnectHandler : Handler
 {
     private const string ExpectedString = "connect";
+
+    private readonly IConnectArgsHandler _handler;
+
+    public ConnectHandler(IConnectArgsHandler connectArgsHandler)
+    {
+        _handler = connectArgsHandler;
+    }
 
     protected override bool CheckString(IEnumerator<string> iterator)
     {
@@ -22,11 +28,6 @@ public class ConnectHandler : Handler
 
         var builder = new ConnectBuilder();
 
-        IConnectArgsHandler handler = new ConnectPathHandler()
-            .AddNext(
-                new ConnectFlagsHandler()
-                    .AddFlag(new ConnectModeHandler()));
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

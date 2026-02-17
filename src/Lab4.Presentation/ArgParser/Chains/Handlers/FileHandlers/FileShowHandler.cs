@@ -1,12 +1,18 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.FileShowHandlers;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.FileShowHandlers.Flags;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers.FileHandlers;
 
 public class FileShowHandler : Handler
 {
     private const string ExpectedString = "show";
+
+    private readonly IFileShowArgsHandler _handler;
+
+    public FileShowHandler(IFileShowArgsHandler handler)
+    {
+        _handler = handler;
+    }
 
     protected override bool CheckString(IEnumerator<string> iterator)
     {
@@ -22,11 +28,6 @@ public class FileShowHandler : Handler
 
         var builder = new FileShowBuilder();
 
-        IFileShowArgsHandler handler = new FileShowPathHandler()
-            .AddNext(
-                new FileShowFlagsHandler()
-                    .AddFlag(new FileShowModeHandler()));
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

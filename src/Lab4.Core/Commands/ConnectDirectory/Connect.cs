@@ -1,15 +1,13 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 
-public abstract record Connect : ICommand
+public record Connect(string Path, IFileSystemFactory FileSystemFactory) : ICommand
 {
-    protected Connect(string path)
+    public ExecutionResult Execute(Connection connection)
     {
-        Path = path;
+        connection.Connect(FileSystemFactory.Create(Path));
+        return new ExecutionResult.Success();
     }
-
-    public string Path { get; private set; }
-
-    public abstract ExecutionResult Execute(Connection connection);
 }

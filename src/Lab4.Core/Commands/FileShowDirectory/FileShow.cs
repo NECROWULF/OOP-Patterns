@@ -1,8 +1,21 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections;
+using System.Diagnostics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.FileShowDirectory;
 
-public abstract record FileShow(string Path) : ICommand
+public record FileShow(string Path, TextWriter Writer) : ICommand
 {
-    public abstract ExecutionResult Execute(Connection connection);
+    public ExecutionResult Execute(Connection connection)
+    {
+        if (connection.IsDisconnected())
+        {
+            return new ExecutionResult.Failure("connection is disconnected");
+        }
+
+        bool result = connection.FileSystem?.ShowFile(Path, Writer)
+                      ?? throw new UnreachableException();
+        return result ?
+            new ExecutionResult.Success() :
+            new ExecutionResult.Failure("unexpected error");
+    }
 }

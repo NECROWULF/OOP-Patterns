@@ -7,6 +7,13 @@ public class TreeGotoHandler : Handler
 {
     private const string ExpectedString = "goto";
 
+    private readonly ITreeGotoArgsHandler _handler;
+
+    public TreeGotoHandler(ITreeGotoArgsHandler handler)
+    {
+        _handler = handler;
+    }
+
     protected override bool CheckString(IEnumerator<string> iterator)
     {
         return iterator.Current == ExpectedString;
@@ -21,9 +28,6 @@ public class TreeGotoHandler : Handler
 
         var builder = new TreeGotoBuilder();
 
-        ITreeGotoArgsHandler handler = new TreeGotoPathHandler()
-            .AddNext(new TreeGotoTerminationHandler());
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory.ConnectFactories;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
 
@@ -6,7 +6,7 @@ public class ConnectBuilder
 {
     public string? Path { get; private set; }
 
-    public IConnectFactory ConnectFactory { get; private set; } = new LocalConnectFactory();
+    public IFileSystemFactory FileSystemFactory { get; private set; } = new LocalFileSystemFactory();
 
     public ConnectBuilder WithPath(string path)
     {
@@ -14,9 +14,9 @@ public class ConnectBuilder
         return this;
     }
 
-    public ConnectBuilder WithMode(IConnectFactory factory)
+    public ConnectBuilder WithMode(IFileSystemFactory factory)
     {
-        ConnectFactory = factory;
+        FileSystemFactory = factory;
         return this;
     }
 
@@ -24,7 +24,7 @@ public class ConnectBuilder
     {
         if (Path != null)
         {
-            return new CommandBuildResult.Success(ConnectFactory.CreateConnect(Path));
+            return new CommandBuildResult.Success(new Connect(Path, FileSystemFactory));
         }
 
         return new CommandBuildResult.Failure("invalid path");

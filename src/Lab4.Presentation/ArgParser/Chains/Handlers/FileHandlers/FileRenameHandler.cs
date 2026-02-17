@@ -7,6 +7,13 @@ public class FileRenameHandler : Handler
 {
     private const string ExpectedString = "rename";
 
+    private readonly IFileRenameArgsHandler _handler;
+
+    public FileRenameHandler(IFileRenameArgsHandler handler)
+    {
+        _handler = handler;
+    }
+
     protected override bool CheckString(IEnumerator<string> iterator)
     {
         return iterator.Current == ExpectedString;
@@ -21,10 +28,6 @@ public class FileRenameHandler : Handler
 
         var builder = new FileRenameBuilder();
 
-        IFileRenameArgsHandler handler = new FileRenamePathHandler()
-            .AddNext(new FileRenameNameHandler())
-            .AddNext(new FileRenameTerminationHandler());
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

@@ -7,6 +7,13 @@ public class FileCopyHandler : Handler
 {
     private const string ExpectedString = "copy";
 
+    private readonly IFileCopyArgsHandler _handler;
+
+    public FileCopyHandler(IFileCopyArgsHandler handler)
+    {
+        _handler = handler;
+    }
+
     protected override bool CheckString(IEnumerator<string> iterator)
     {
         return iterator.Current == ExpectedString;
@@ -21,10 +28,6 @@ public class FileCopyHandler : Handler
 
         var builder = new FileCopyBuilder();
 
-        IFileCopyArgsHandler handler = new FileCopySoursePathHandler()
-            .AddNext(new FileCopyDestinationPathHandler())
-            .AddNext(new FileCopyTerminationHandler());
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

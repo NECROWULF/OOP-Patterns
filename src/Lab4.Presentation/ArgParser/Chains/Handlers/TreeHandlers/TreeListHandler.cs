@@ -1,12 +1,18 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.TreeListDirectory;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.TreeListHandlers;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.TreeListHandlers.Flags;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers.TreeHandlers;
 
 public class TreeListHandler : Handler
 {
     private const string ExpectedString = "list";
+
+    private readonly ITreeListArgsHandler _handler;
+
+    public TreeListHandler(ITreeListArgsHandler handler)
+    {
+        _handler = handler;
+    }
 
     protected override bool CheckString(IEnumerator<string> iterator)
     {
@@ -22,9 +28,6 @@ public class TreeListHandler : Handler
 
         var builder = new TreeListBuilder();
 
-        ITreeListArgsHandler handler = new TreeListFlagsHandler()
-            .AddFlag(new TreeListDepthHandler());
-
-        return handler.Apply(iterator, builder);
+        return _handler.Apply(iterator, builder);
     }
 }

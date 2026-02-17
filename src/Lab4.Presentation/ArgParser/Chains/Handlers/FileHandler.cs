@@ -1,10 +1,15 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers.FileHandlers;
-
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.Handlers;
 
 public class FileHandler : Handler
 {
     private const string ExpectedString = "file";
+
+    private readonly IHandler _handler;
+
+    public FileHandler(IHandler handler)
+    {
+        _handler = handler;
+    }
 
     protected override bool CheckString(IEnumerator<string> iterator)
     {
@@ -18,12 +23,6 @@ public class FileHandler : Handler
             return new ChainResolveResult.Failure("Expected second part of command");
         }
 
-        IHandler chain = new FileDeleteHandler()
-            .AddNext(new FileCopyHandler())
-            .AddNext(new FileMoveHandler())
-            .AddNext(new FileShowHandler())
-            .AddNext(new FileRenameHandler());
-
-        return chain.Apply(iterator);
+        return _handler.Apply(iterator);
     }
 }

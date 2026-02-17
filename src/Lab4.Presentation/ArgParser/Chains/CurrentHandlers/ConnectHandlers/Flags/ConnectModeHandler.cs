@@ -1,6 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory.ConnectFactories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ConnectDirectory.ConnectFactories.ConnectFactoryCreations;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.FileSystems;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.ConnectHandlers.FileSystemFactoryHandlers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ArgParser.Chains.CurrentHandlers.ConnectHandlers.Flags;
 
@@ -18,9 +18,9 @@ public class ConnectModeHandler : ConnectFlagHandler
             return new FlagParsingResult.Failure("Flag value is missing");
         }
 
-        var handler = new LocalConnectFactoryCreationHandler();
+        var handler = new LocalFileSystemFactoryHandler("local");
 
-        IConnectFactory? factory = handler.Apply(iterator.Current);
+        IFileSystemFactory? factory = handler.Apply(iterator.Current);
         if (factory is not null)
         {
             builder.WithMode(factory);

@@ -9,8 +9,4 @@
       <PackageReference Include="SourceKit.Generators.Builder.Annotations" />
     </ItemGroup>
 
-    <ItemGroup>
-      <AdditionalFiles Include="stylecop.json" />
-    </ItemGroup>
-
 </Project>

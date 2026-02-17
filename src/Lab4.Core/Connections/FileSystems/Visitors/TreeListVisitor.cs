@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.TreeListDirectory.Visitors;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Connections.FileSystems.Visitors;
 
 public class TreeListVisitor : IFileSystemComponentVisitor
 {
