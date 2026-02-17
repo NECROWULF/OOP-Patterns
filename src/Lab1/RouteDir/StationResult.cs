@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteDir;
 
-public record StationResult
+public abstract record StationResult
 {
     private StationResult()
     {
