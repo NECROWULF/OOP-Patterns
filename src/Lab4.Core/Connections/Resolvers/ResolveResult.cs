@@ -6,7 +6,7 @@ public abstract record ResolveResult
     {
     }
 
-    public record Success : ResolveResult;
+    public sealed record Success : ResolveResult;
 
-    public record Failure(string Message) : ResolveResult;
+    public sealed record Failure(string Message) : ResolveResult;
 }
