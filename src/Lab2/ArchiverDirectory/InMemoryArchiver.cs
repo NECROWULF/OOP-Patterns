@@ -4,10 +4,12 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.ArchiverDirectory;
 
 public class InMemoryArchiver : IArchiver
 {
-    public LinkedList<Message> Messages { get; } = [];
+    private readonly List<Message> _messages = [];
+
+    public IReadOnlyCollection<Message> Messages => _messages.AsReadOnly();
 
     public void SaveMessage(Message message)
     {
-        Messages.AddLast(message);
+        _messages.Add(message);
     }
 }
