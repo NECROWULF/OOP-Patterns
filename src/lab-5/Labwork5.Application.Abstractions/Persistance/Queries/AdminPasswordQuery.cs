@@ -2,4 +2,4 @@ using Lab5.Domain.Sessions;
 
 namespace Labwork5.Application.Abstractions.Persistance.Queries;
 
-public partial record AdminPasswordQuery(AdminPassword Password);
+public record AdminPasswordQuery(AdminPassword Password);

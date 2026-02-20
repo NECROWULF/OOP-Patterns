@@ -44,4 +44,16 @@ public class SessionController : ControllerBase
             _ => throw new UnreachableException(),
         };
     }
+
+    public ActionResult AdminPassportCreate(string password)
+    {
+        var request = new CreateAdminPassword.Request(password);
+        CreateAdminPassword.Response response = _sessionServise.CreateAdminPassword(request);
+        return response switch
+        {
+            CreateAdminPassword.Response.Success => Ok(),
+            CreateAdminPassword.Response.Failure failure => BadRequest(failure.Message),
+            _ => throw new UnreachableException(),
+        };
+    }
 }

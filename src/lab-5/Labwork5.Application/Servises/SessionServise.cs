@@ -56,4 +56,10 @@ public class SessionServise : ISessionServise
         return new CreateAdminSession.Response.Success(
             _context.Sessions.OpenSession(session).MapToDto());
     }
+
+    public CreateAdminPassword.Response CreateAdminPassword(CreateAdminPassword.Request request)
+    {
+        _context.AdminPasswords.Add(new AdminPassword(request.Password));
+        return new CreateAdminPassword.Response.Success();
+    }
 }
