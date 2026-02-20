@@ -22,7 +22,7 @@ public class Train
         Speed = new Speed(0m);
     }
 
-    private static readonly Time DeltaT = new Time(new TimeSpan(1));
+    private static readonly Time DeltaT = new Time(new TimeSpan(TimeSpan.TicksPerSecond));
 
     public TrainResult ResolveWay(IWay way)
     {
@@ -30,12 +30,12 @@ public class Train
         var passedDistance = new Distance(0m);
         while (passedDistance.Value < way.Distance.Value)
         {
+            Speed += new Speed(Acceleration, DeltaT);
             if (Speed.Value < 0 || (Acceleration.Value == 0 && Speed.Value == 0))
             {
                 return new TrainResult.Failure("speed < 0");
             }
 
-            Speed += new Speed(Acceleration, DeltaT);
             passedDistance += new Distance(Speed, DeltaT);
             spentTime += DeltaT;
         }

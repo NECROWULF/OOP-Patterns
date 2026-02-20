@@ -122,7 +122,7 @@ public class Test
             {
                 new ForceWay(new Distance(100), new Force(1000)),
                 new Way(new Distance(100)),
-                new ForceWay(new Distance(100), new Force(-999)),
+                new ForceWay(new Distance(100), new Force(-900)),
                 new Station(new Speed(100)),
                 new Way(new Distance(100)),
                 new ForceWay(new Distance(100), new Force(1000)),
@@ -132,7 +132,7 @@ public class Test
             new Speed(100));
 
         // act
-        var train = new Train(new Massa(1), new Force(1000));
+        var train = new Train(new Massa(1), new Force(10000));
         RouteResult result = route.Resolve(train);
 
         // assert
