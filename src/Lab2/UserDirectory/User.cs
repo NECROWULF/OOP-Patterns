@@ -14,12 +14,12 @@ public class User
 
     public UserID Id { get; private set; }
 
-    private readonly List<Message> _readMessages = [];
-    private readonly List<Message> _unreadMessages = [];
+    private readonly HashSet<Message> _readMessages = [];
+    private readonly HashSet<Message> _unreadMessages = [];
 
-    public ReadOnlyCollection<Message> ReadMessages => _readMessages.AsReadOnly();
+    public ReadOnlyCollection<Message> ReadMessages => _readMessages.ToList().AsReadOnly();
 
-    public ReadOnlyCollection<Message> UnReadMessages => _unreadMessages.AsReadOnly();
+    public ReadOnlyCollection<Message> UnReadMessages => _unreadMessages.ToList().AsReadOnly();
 
     public void TakeMessage(Message message)
     {

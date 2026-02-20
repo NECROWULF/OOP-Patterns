@@ -1,8 +1,6 @@
-using Itmo.ObjectOrientedProgramming.Lab2.MessageDirectory;
-
 namespace Itmo.ObjectOrientedProgramming.Lab2.FormatterDirectory;
 
-public class FileFormatter : IFormatter
+public class FileFormatter : Formatter
 {
     public TextWriter File { get; init; }
 
@@ -11,15 +9,9 @@ public class FileFormatter : IFormatter
         File = file;
     }
 
-    public IFormatter Write(Header header)
+    public override IFormatter Write(string str)
     {
-        File.WriteLine(header.Format());
-        return this;
-    }
-
-    public IFormatter Write(Body body)
-    {
-        File.WriteLine(body.Format());
+        File.Write(str);
         return this;
     }
 }

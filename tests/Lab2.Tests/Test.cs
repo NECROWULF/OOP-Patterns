@@ -128,4 +128,22 @@ public class Test
         // assert
         Assert.Single(user.UnReadMessages);
     }
+
+    [Fact]
+    public void DoubleAdressee()
+    {
+        // arrange
+        var user = new User();
+        var message = new Message(new Header(string.Empty), new Body(string.Empty), Importance.Low());
+        var adressee1 = new UserAdressee(user);
+        var adressee2 = new UserAdressee(user);
+
+        // act
+        adressee1.TakeMessage(message);
+        adressee2.TakeMessage(message);
+        user.ReadMessage(message);
+
+        // assert
+        Assert.Empty(user.UnReadMessages);
+    }
 }

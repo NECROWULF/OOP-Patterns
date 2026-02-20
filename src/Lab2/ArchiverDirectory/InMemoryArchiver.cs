@@ -4,9 +4,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.ArchiverDirectory;
 
 public class InMemoryArchiver : IArchiver
 {
-    private readonly List<Message> _messages = [];
+    private readonly HashSet<Message> _messages = [];
 
-    public IReadOnlyCollection<Message> Messages => _messages.AsReadOnly();
+    public IReadOnlyCollection<Message> Messages => _messages.ToList().AsReadOnly();
 
     public void SaveMessage(Message message)
     {
