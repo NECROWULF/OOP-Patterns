@@ -1,8 +1,8 @@
-using Itmo.ObjectOrientedProgramming.Lab2.MessageDirectory;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.MessageDirectory;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.FormatterDirectory;
 
-public static class StringFormatter
+public static class StringFormatting
 {
     public static string Format(this Header header)
     {
