@@ -18,7 +18,7 @@ public class ForceWay : IWay
     public RouteResult Resolve(Train train)
     {
         ApplyForceResult applyForceResult = train.ApplyForce(Force);
-        if (applyForceResult is ApplyForceResult.TooMuchForce forceFailure)
+        if (applyForceResult is ApplyForceResult.Failure forceFailure)
         {
             return new RouteResult.Failure(forceFailure);
         }

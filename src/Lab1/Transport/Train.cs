@@ -32,12 +32,12 @@ public class Train
         {
             if (Speed.Value < 0 || (Acceleration.Value == 0 && Speed.Value == 0))
             {
-                return new TrainResult.InvalidSpeed();
+                return new TrainResult.Failure("speed < 0");
             }
 
-            Speed = new Speed(Speed, Acceleration, DeltaT);
-            passedDistance = new Distance(passedDistance, Speed, DeltaT);
-            spentTime = new Time(spentTime, DeltaT);
+            Speed += new Speed(Acceleration, DeltaT);
+            passedDistance += new Distance(Speed, DeltaT);
+            spentTime += DeltaT;
         }
 
         return new TrainResult.Success(spentTime);
@@ -47,7 +47,7 @@ public class Train
     {
         if (force.Value > MaxForce.Value)
         {
-            return new ApplyForceResult.TooMuchForce();
+            return new ApplyForceResult.Failure("too much force");
         }
 
         Acceleration = new Acceleration(force, Massa);

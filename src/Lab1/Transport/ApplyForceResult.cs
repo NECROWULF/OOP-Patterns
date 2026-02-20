@@ -6,5 +6,5 @@ public abstract record ApplyForceResult
 
     public sealed record Success : ApplyForceResult;
 
-    public sealed record TooMuchForce : ApplyForceResult, IFailure;
+    public sealed record Failure(string Message) : ApplyForceResult, IFailure;
 }

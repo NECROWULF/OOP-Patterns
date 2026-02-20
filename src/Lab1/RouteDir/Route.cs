@@ -25,7 +25,7 @@ public class Route
             if (currentRouteResult is RouteResult.Success success)
             {
                 routeResult = new RouteResult.Success(
-                    new Time(routeResult.SpentTime, success.SpentTime));
+                    routeResult.SpentTime + success.SpentTime);
             }
             else
             {
@@ -39,7 +39,7 @@ public class Route
         }
         else
         {
-            return new RouteResult.Failure(new FinalSpeedResult.TooLargeSpeed());
+            return new RouteResult.Failure(new FinalSpeedResult.Failure("too much speed"));
         }
     }
 }

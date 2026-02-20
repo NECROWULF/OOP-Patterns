@@ -14,8 +14,5 @@ public record Time
         TimeSpan = timespan;
     }
 
-    public Time(Time prevTime, Time delta)
-    {
-        TimeSpan = prevTime.TimeSpan + delta.TimeSpan;
-    }
+    public static Time operator +(Time rhs, Time lhs) => new(rhs.TimeSpan + lhs.TimeSpan);
 }

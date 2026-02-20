@@ -8,5 +8,5 @@ public abstract record StationResult
 
     public sealed record Success : StationResult;
 
-    public sealed record TooLargeSpeed : StationResult, IFailure;
+    public sealed record Failure(string Message) : StationResult, IFailure;
 }
