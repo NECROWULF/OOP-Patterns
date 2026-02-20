@@ -5,11 +5,12 @@ namespace Labwork5.Infrastructure.Persistence.Persistense;
 
 public class PersistenceContext : IPersistenceContext
 {
-    public PersistenceContext(IAccountRepository accounts, IOperationRepository operations, ISessionRepository sessions)
+    public PersistenceContext(IAccountRepository accounts, IOperationRepository operations, ISessionRepository sessions, IAdminPasswordRepository adminPasswords)
     {
         Accounts = accounts;
         Operations = operations;
         Sessions = sessions;
+        AdminPasswords = adminPasswords;
     }
 
     public IAccountRepository Accounts { get; }
@@ -17,4 +18,6 @@ public class PersistenceContext : IPersistenceContext
     public IOperationRepository Operations { get; }
 
     public ISessionRepository Sessions { get; }
+
+    public IAdminPasswordRepository AdminPasswords { get; }
 }

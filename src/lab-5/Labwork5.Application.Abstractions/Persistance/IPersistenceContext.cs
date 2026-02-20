@@ -9,4 +9,6 @@ public interface IPersistenceContext
     IOperationRepository Operations { get; }
 
     ISessionRepository Sessions { get; }
+
+    IAdminPasswordRepository AdminPasswords { get; }
 }

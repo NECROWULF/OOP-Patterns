@@ -2,6 +2,7 @@ using Lab5.Domain.Accounts;
 using Lab5.Domain.Sessions;
 using Labwork.Application.Mapping;
 using Labwork5.Application.Abstractions.Persistance;
+using Labwork5.Application.Abstractions.Persistance.Queries;
 using Labwork5.Application.Contracrs.Sessions;
 using Labwork5.Application.Contracrs.Sessions.Operations;
 using AccountQuery = Labwork5.Application.Abstractions.Persistance.Queries.AccountQuery;
@@ -44,7 +45,7 @@ public class SessionServise : ISessionServise
     public CreateAdminSession.Response CreateAdminSession(CreateAdminSession.Request request)
     {
         var password = new AdminPassword(request.Password);
-        if (password.CheckPassword() is false)
+        if (_context.AdminPasswords.Query(new AdminPasswordQuery(password)) is false)
         {
             return new CreateAdminSession.Response.Failure("Password is invalid");
         }

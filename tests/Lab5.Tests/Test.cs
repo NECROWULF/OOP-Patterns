@@ -19,11 +19,13 @@ public class Test
         IAccountRepository accountRepository = Substitute.For<IAccountRepository>();
         ISessionRepository sessionRepository = Substitute.For<ISessionRepository>();
         IOperationRepository operationRepository = Substitute.For<IOperationRepository>();
+        IAdminPasswordRepository adminPasswordRepository = Substitute.For<IAdminPasswordRepository>();
 
         var persistenceContext = new PersistenceContext(
             accountRepository,
             operationRepository,
-            sessionRepository);
+            sessionRepository,
+            adminPasswordRepository);
 
         var accountService = new AccountServise(persistenceContext);
 
@@ -48,11 +50,13 @@ public class Test
         IAccountRepository accountRepository = Substitute.For<IAccountRepository>();
         ISessionRepository sessionRepository = Substitute.For<ISessionRepository>();
         IOperationRepository operationRepository = Substitute.For<IOperationRepository>();
+        IAdminPasswordRepository adminPasswordRepository = Substitute.For<IAdminPasswordRepository>();
 
         var persistenceContext = new PersistenceContext(
             accountRepository,
             operationRepository,
-            sessionRepository);
+            sessionRepository,
+            adminPasswordRepository);
 
         var accountService = new AccountServise(persistenceContext);
 
@@ -87,11 +91,13 @@ public class Test
         IAccountRepository accountRepository = Substitute.For<IAccountRepository>();
         ISessionRepository sessionRepository = Substitute.For<ISessionRepository>();
         IOperationRepository operationRepository = Substitute.For<IOperationRepository>();
+        IAdminPasswordRepository adminPasswordRepository = Substitute.For<IAdminPasswordRepository>();
 
         var persistenceContext = new PersistenceContext(
             accountRepository,
             operationRepository,
-            sessionRepository);
+            sessionRepository,
+            adminPasswordRepository);
 
         var accountService = new AccountServise(persistenceContext);
 
