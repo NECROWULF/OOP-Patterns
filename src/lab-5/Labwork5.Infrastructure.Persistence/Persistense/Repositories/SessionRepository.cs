@@ -1,4 +1,5 @@
 using Lab5.Domain.Sessions;
+using Labwork5.Application.Abstractions.Persistance.Queries;
 using Labwork5.Application.Abstractions.Persistance.Repositories;
 using SessionQuery = Labwork5.Application.Abstractions.Persistance.Queries.SessionQuery;
 
@@ -24,5 +25,16 @@ public class SessionRepository : ISessionRepository
     {
         return _sessions
             .Where(session => query.SessionIds is [] || query.SessionIds.Contains(session.Id));
+    }
+
+    public IEnumerable<AdminSession> Query(AdminSessionQuery query)
+    {
+        foreach (ISession session in _sessions)
+        {
+            if (session is AdminSession adminSession)
+            {
+                yield return adminSession;
+            }
+        }
     }
 }

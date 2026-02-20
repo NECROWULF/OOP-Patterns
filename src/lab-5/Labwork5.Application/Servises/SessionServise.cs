@@ -59,6 +59,11 @@ public class SessionServise : ISessionServise
 
     public CreateAdminPassword.Response CreateAdminPassword(CreateAdminPassword.Request request)
     {
+        if (!_context.Sessions.Query(new AdminSessionQuery()).Any())
+        {
+            return new CreateAdminPassword.Response.Failure("no admin session found");
+        }
+
         _context.AdminPasswords.Add(new AdminPassword(request.Password));
         return new CreateAdminPassword.Response.Success();
     }
