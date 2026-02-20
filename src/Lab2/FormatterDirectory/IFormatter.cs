@@ -4,9 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.FormatterDirectory;
 
 public interface IFormatter
 {
-    void Write(Message message);
+    IFormatter Write(Header header);
 
-    void WriteHeader(Header header);
-
-    void WriteBody(Body body);
+    IFormatter Write(Body body);
 }

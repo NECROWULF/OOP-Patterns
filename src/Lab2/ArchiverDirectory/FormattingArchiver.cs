@@ -14,6 +14,6 @@ public class FormattingArchiver : IArchiver
 
     public void SaveMessage(Message message)
     {
-        _formatter.Write(message);
+        _formatter.Write(message.Header).Write(message.Body);
     }
 }
