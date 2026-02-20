@@ -47,22 +47,15 @@ public class Test
         // arrange
         var user = new User();
         var message = new Message(new Header(string.Empty), new Body(string.Empty), Importance.High());
-        bool exceptionThrew = false;
 
         // act
         user.TakeMessage(message);
         user.ReadMessage(message);
-        try
-        {
-            user.ReadMessage(message);
-        }
-        catch (Exception)
-        {
-            exceptionThrew = true;
-        }
+
+        ReadMessageResult result = user.ReadMessage(message);
 
         // assert
-        Assert.True(exceptionThrew);
+        Assert.IsType<ReadMessageResult.Failure>(result);
     }
 
     [Fact]
@@ -109,7 +102,7 @@ public class Test
         archiver.SaveMessage(message);
 
         // assert
-        mockTextWriter.Received(2).WriteLine(Arg.Any<string>());
+        mockTextWriter.Received(2).Write(Arg.Any<string>());
     }
 
     [Fact]

@@ -26,15 +26,17 @@ public class User
         _unreadMessages.Add(message);
     }
 
-    public void ReadMessage(Message message)
+    public ReadMessageResult ReadMessage(Message message)
     {
         if (_unreadMessages.Remove(message))
         {
             _readMessages.Add(message);
+            return new ReadMessageResult.Success();
         }
         else
         {
-            throw new InvalidOperationException();
+            return new ReadMessageResult
+                .Failure("message has already been read or wasn't sent to user");
         }
     }
 }
