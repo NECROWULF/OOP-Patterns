@@ -15,6 +15,7 @@ public static class ServiseCollectionExtentions
         collection.AddSingleton<IAccountRepository, AccountRepository>();
         collection.AddSingleton<IOperationRepository, OperationRepository>();
         collection.AddSingleton<ISessionRepository, SessionRepository>();
+        collection.AddSingleton<IAdminPasswordRepository, AdminPasswordRepository>();
 
         return collection;
     }

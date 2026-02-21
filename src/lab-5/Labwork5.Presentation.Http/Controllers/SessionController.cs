@@ -45,6 +45,7 @@ public class SessionController : ControllerBase
         };
     }
 
+    [HttpPost("admin-password")]
     public ActionResult AdminPassportCreate(string password)
     {
         var request = new CreateAdminPassword.Request(password);
