@@ -5,21 +5,21 @@ namespace Itmo.ObjectOrientedProgramming.Lab3;
 
 public class Battle
 {
-    private readonly Player _player1;
+    private readonly Player _playerOne;
 
-    private readonly Player _player2;
+    private readonly Player _playerTwo;
 
-    public Battle(Player player1, Player player2)
+    public Battle(Player playerOne, Player playerTwo)
     {
-        _player1 = player1;
-        _player2 = player2;
+        _playerOne = playerOne;
+        _playerTwo = playerTwo;
     }
 
     public BattleResult Initiate()
     {
-        Table attacker = _player1.Table.Clone();
-        Table defender = _player2.Table.Clone();
-        Player turnPlayer = _player1;
+        Table attacker = _playerOne.Table.Clone();
+        Table defender = _playerTwo.Table.Clone();
+        Player turnPlayer = _playerOne;
         bool possibleDraw = false;
         while (true)
         {
@@ -44,7 +44,7 @@ public class Battle
                 possibleDraw = false;
             }
 
-            turnPlayer = (turnPlayer == _player1) ? _player2 : _player1;
+            turnPlayer = (turnPlayer == _playerOne) ? _playerTwo : _playerOne;
             (attacker, defender) = (defender, attacker);
         }
     }
@@ -73,14 +73,5 @@ public class Battle
         if (units.Count == 0) return null;
         int index = RandomNumberGenerator.GetInt32(0, units.Count);
         return units[index];
-    }
-
-    private abstract record AttackResult
-    {
-        public sealed record Success : AttackResult;
-
-        public sealed record AttackerNotFound : AttackResult;
-
-        public sealed record DefenderNotFound : AttackResult;
     }
 }

@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Units;
 
 public sealed class BattleAnalytic : Unit
 {
-    public BattleAnalytic(Health health, Power power) : base(health, power)
+    private BattleAnalytic(Health health, Power power) : base(health, power)
     {
     }
 
@@ -23,8 +23,8 @@ public sealed class BattleAnalytic : Unit
     {
         public override IUnit Build()
         {
-            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
-            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            if (UnitHealth == null) throw new Exception();
+            if (UnitPower == null) throw new Exception();
             return ApplyModificators(new BattleAnalytic(UnitHealth, UnitPower));
         }
     }

@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Units;
 
 public sealed class MimicChest : Unit
 {
-    public MimicChest(Health health, Power power) : base(health, power)
+    private MimicChest(Health health, Power power) : base(health, power)
     {
     }
 
@@ -32,8 +32,7 @@ public sealed class MimicChest : Unit
     {
         public override IUnit Build()
         {
-            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
-            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            if (UnitHealth == null || UnitPower == null) throw new Exception();
             return ApplyModificators(new MimicChest(UnitHealth, UnitPower));
         }
     }

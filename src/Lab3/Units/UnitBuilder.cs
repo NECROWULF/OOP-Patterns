@@ -44,8 +44,4 @@ public abstract class UnitBuilder
 
         return unit;
     }
-
-    public class HealthIsNotDeclaredException : Exception;
-
-    public class PowerIsNotDeclaredException : Exception;
 }

@@ -21,7 +21,8 @@ public class Test
     [Fact]
     public void BattleTest()
     {
-        var unit = new MimicChest(new Health(1), new Power(1));
+        var director = new MimicChest.Director();
+        IUnit unit = director.Direct(new MimicChest.Builder()).Build();
 
         var player1 = new Player();
         var player2 = new Player();

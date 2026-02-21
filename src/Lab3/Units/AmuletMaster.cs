@@ -18,7 +18,7 @@ public sealed class AmuletMaster : IUnit
         set => _thisUnit.Power = value;
     }
 
-    public AmuletMaster(Health health, Power power) : this(new Unit(health, power))
+    private AmuletMaster(Health health, Power power) : this(new Unit(health, power))
     {
         _thisUnit = new MagicShield(new AttackMaster(_thisUnit));
     }
@@ -49,8 +49,8 @@ public sealed class AmuletMaster : IUnit
     {
         public override IUnit Build()
         {
-            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
-            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            if (UnitHealth == null) throw new Exception();
+            if (UnitPower == null) throw new Exception();
             return ApplyModificators(new AmuletMaster(UnitHealth, UnitPower));
         }
     }

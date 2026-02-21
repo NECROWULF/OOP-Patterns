@@ -4,7 +4,7 @@ public sealed class UndeadHorror : Unit
 {
     private bool _wasReborned;
 
-    public UndeadHorror(Health health, Power power) : base(health, power)
+    private UndeadHorror(Health health, Power power) : base(health, power)
     {
         _wasReborned = false;
     }
@@ -33,9 +33,9 @@ public sealed class UndeadHorror : Unit
     {
         public override IUnit Build()
         {
-            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
-            if (UnitPower == null) throw new PowerIsNotDeclaredException();
-            return ApplyModificators(new AngryFighter(UnitHealth, UnitPower));
+            if (UnitHealth == null) throw new Exception();
+            if (UnitPower == null) throw new Exception();
+            return ApplyModificators(new UndeadHorror(UnitHealth, UnitPower));
         }
     }
 

@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Units;
 
 public sealed class AngryFighter : Unit
 {
-    public AngryFighter(Health health, Power power) : base(health, power)
+    private AngryFighter(Health health, Power power) : base(health, power)
     {
     }
 
@@ -24,8 +24,8 @@ public sealed class AngryFighter : Unit
     {
         public override IUnit Build()
         {
-            if (UnitHealth == null) throw new HealthIsNotDeclaredException();
-            if (UnitPower == null) throw new PowerIsNotDeclaredException();
+            if (UnitHealth == null) throw new Exception();
+            if (UnitPower == null) throw new Exception();
             return ApplyModificators(new AngryFighter(UnitHealth, UnitPower));
         }
     }
